@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - WanderXPlore</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: whitesmoke;
+        }
+
+    
+        .main-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        
+        .slide-images {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 900%; 
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide-img {
+            width: 11.111%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay-dim {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            background: transparent;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .col-6 { grid-column: span 6; }
+        .col-3 { grid-column: span 3; }
+
+        .logo {
+            text-align: right;
+        }
+
+        
+        .box {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            padding: 10px;
+            height: 45px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .box::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .box:focus {
+            border-color: #2ecc71;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .button {
+            width: 100%;
+            height: 45px;
+            background-color: #0d5c3a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #12754a;
+        }
+
+        .Icon-wrapper {
+            position: relative;
+            grid-column: span 6;
+            color:black;
+        }
+
+        .Icon {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: black;
+        }
+
+        .Icon-wrapper input {
+            padding-left: 40px;
+            padding-right: 40px;
+            color: black;
+        }
+
+        .Icon-wrapper .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color:black;
+            cursor: pointer;
+        }
+
+        .Create-Account {
+            grid-column: span 6;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        fieldset {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        legend {
+            padding: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="slide-images">
+            <div class="carousel-track" id="carouselTrack">
+                <img src="images/V6.jpeg" alt="Water park" class="slide-img">
+                <img src="images/V7.webp" alt="Beach View" class="slide-img">
+                <img src="images/V9.webp" alt="Mountain Trail" class="slide-img">
+                <img src="images/waterfall.webp" alt="Waterfall" class="slide-img">
+                <img src="images/diving.webp" alt="Diving" class="slide-img">
+                <img src="images/V16.webp" alt="Scenic View" class="slide-img">
+                <img src="images/V4.jpeg" alt="Trail" class="slide-img">
+                <img src="images/V2.jpeg" alt="Resort" class="slide-img">
+                <img src="images/diving.webp" alt="Ocean Dive" class="slide-img">
+            </div>
+        </div>
+        <div class="overlay-dim"></div>
+        <div class="app-container">
+            <div class="logo col-6">
+                <label style="font-size: 22px; font-weight: bold; color: #0a0a0a;">WanderXPlore</label> 
+            </div>
+            
+            <h2 class="col-6" style="color: rgb(10, 10, 10);">Welcome...</h2>
+            <p class="col-6" style="color: rgba(8, 8, 8, 0.85); font-size: 14px;">Login to continue your journey with WanderX.</p>
+            
+            <div class="Icon-wrapper">
+                <i class="fa-regular fa-user Icon" ></i>
+                <input type="text" placeholder="Enter Your Username" class="box" />
+            </div>
+            
+            <div class="Icon-wrapper">
+                <i class="fa-regular fa-envelope Icon"></i>
+                <input type="email" placeholder="Enter your Email" class="box" />
+            </div>
+
+            <div class="Icon-wrapper">
+                <i class="fa-solid fa-lock Icon" ></i>
+                <input type="password" placeholder="Enter your Password" class="box" />
+                <i class="fa-regular fa-eye-slash toggle-password" ></i>
+            </div>
+            
+            <label class="col-3" style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 14px; color: #070707;">
+                <input type="checkbox" /> Remember Me
+            </label>
+            
+             <label style="color: #0a0a0a; text-decoration: none; text-align: right; cursor: pointer; font-size: 14px;" class="col-3">Forgot Password?</label>
+
+
+            <button onclick="window.location.href='home.html';" class="button col-6"><i class="fa-solid fa-right-to-bracket" ></i> Log In</button>
+
+            <div class="Create-Account">
+               <fieldset>
+                    <legend><span style="color: #070707; font-weight: bold; font-size: 14px;">OR</span></legend>
+                    <p style="color:rgb(26, 1, 1); text-decoration: none; margin-top: 10px; font-size: 14px;">
+                        don't have an account? 
+                        <a href="register.html" style="color: #050505; text-decoration: none; cursor: pointer; font-weight: bold;">Register Now</a>
+                    </p>   
+               </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const togglePassword = document.querySelectorAll('.toggle-password');
+        togglePassword.forEach(toggle => {
+            toggle.addEventListener('click', function () {
+                const passwordInput = this.parentElement.querySelector('input[type="password"], input[type="text"]');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+
+        
+        const track = document.getElementById('carouselTrack');
+        const totalSlides = 9;
+        let currentIndex = 0;
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            track.style.transform = `translateX(-${currentIndex * (100 / totalSlides)}%)`;
+        }, 2500);
+    </script>
+</body>
+</html>
