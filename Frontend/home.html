@@ -1,1205 +1,1701 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WanderX Tourist - Durban</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderXplore | South African Activity Booking</title>
 
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f8faf9;
-        color: #333;
-        padding-bottom: 40px;
-    }
+<style>
+/* =========================================================
+   WANDERXPLORE
+   One-file version: HTML + CSS + JavaScript
+   No external libraries or images are required.
+   ========================================================= */
 
-    /* --- Navbar --- */
-    .navbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #ffffff;
-        padding: 15px 40px;
-        border-bottom: 1px solid #eaeaea;
-    }
+:root{
+    --green:#075b52;
+    --green-2:#087f6c;
+    --dark:#073b40;
+    --light:#f3f7f6;
+    --card:#ffffff;
+    --gold:#f0a72f;
+    --text:#173b3f;
+    --muted:#6c7d7c;
+    --border:#dce7e4;
+    --shadow:0 10px 30px rgba(10,50,50,.10);
+}
 
-    .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: bold;
-        font-size: 18px;
-        color: #0d5c3a;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
 
-    .logo-icon {
-        width: 32px;
-        height: 32px;
-        background-color: #0d5c3a;
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-    }
+html{scroll-behavior:smooth}
 
-    .search-bar {
-        position: relative;
-        width: 450px;
-    }
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--light);
+    color:var(--text);
+}
 
-    .search-bar input {
-        width: 100%;
-        padding: 10px 15px 10px 40px;
-        border-radius: 20px;
-        border: 1px solid #eee;
-        background-color: #f5f5f5;
-        outline: none;
-        font-size: 14px;
-    }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
 
-    .search-bar .fa-magnifying-glass {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #888;
-    }
+/* ---------- Header ---------- */
+.navbar{
+    height:74px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 4%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
 
-    .user-profile {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-    }
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
-    .notification-icon {
-        position: relative;
-        color: #555;
-        cursor: pointer;
-    }
+.brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;
+    color:#fff;background:var(--green);
+    font-weight:900;font-size:20px;
+}
 
-    .badge {
-        position: absolute;
-        top: -5px;
-        right: -5px;
-        background-color: #e74c3c;
-        color: white;
-        font-size: 10px;
-        padding: 2px 5px;
-        border-radius: 50%;
-    }
+.brand h2{font-size:20px;color:var(--green)}
+.brand small{font-size:9px;color:#777;display:block}
 
-    .profile-info {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-    }
+.nav-links{display:flex;gap:25px}
+.nav-links a{font-size:13px;font-weight:700}
+.nav-links a:hover{color:var(--green-2)}
 
-    .avatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
+.login-btn,.admin-btn{
+    border:0;border-radius:20px;
+    padding:10px 18px;
+    background:var(--green);
+    color:#fff;font-weight:700;
+}
+.admin-btn{background:#173b3f;margin-left:7px}
 
-    .user-details {
-        display: flex;
-        flex-direction: column;
-        font-size: 13px;
-    }
+/* ---------- Hero ---------- */
+.hero{
+    min-height:535px;
+    position:relative;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,rgba(0,35,35,.62),rgba(0,35,35,.20)),
+        linear-gradient(135deg,#075b52,#168c78 48%,#1c4e58);
+}
 
-    .user-name {
-        font-weight: bold;
-        color: #222;
-    }
+.hero.has-image{
+    background-size:cover;
+    background-position:center;
+}
 
-    .user-role {
-        font-size: 11px;
-        color: #777;
-    }
+.hero-inner{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    padding:75px 0 95px;
+}
 
-    /* --- Container & Banner --- */
-    .container {
-        max-width: 1200px;
-        margin: 25px auto;
-        padding: 0 20px;
-    }
+.hero-kicker{
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:800;
+    margin-bottom:12px;
+}
 
-    .hero-banner {
-        position: relative;
-        height: 280px;
-        border-radius: 20px;
-        overflow: hidden;
-        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('IMGSSS/Garden In SA.jpg') center/cover;
-        display: flex;
-        align-items: center;
-        padding: 40px;
-        color: white;
-    }
+.hero h1{
+    font-size:clamp(42px,6vw,70px);
+    line-height:1.02;
+    max-width:760px;
+}
 
-    .hero-content {
-        max-width: 450px;
-    }
+.hero h1 span{
+    color:#ffbd42;
+    font-style:italic;
+}
 
-    .hero-subtitle {
-        font-size: 14px;
-        margin-bottom: 8px;
-    }
+.hero-copy{
+    max-width:620px;
+    margin-top:15px;
+    font-size:16px;
+}
 
-    .hero-title {
-        font-size: 32px;
-        font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 12px;
-    }
+.search-box{
+    background:#fff;
+    color:var(--text);
+    margin-top:50px;
+    padding:10px;
+    border-radius:15px;
+    display:grid;
+    grid-template-columns:1.35fr 1fr 1fr 1fr auto;
+    gap:7px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
 
-    .hero-desc {
-        font-size: 14px;
-        opacity: 0.9;
-    }
+.search-item{
+    padding:8px 12px;
+    border-right:1px solid var(--border);
+}
 
-    /* --- Grid Section --- */
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin: 30px 0 20px;
-    }
+.search-item label{
+    display:block;
+    font-size:10px;
+    font-weight:800;
+    color:#738180;
+}
 
-    .section-header h2 {
-        font-size: 22px;
-        color: #1a1a1a;
-    }
+.search-item input,.search-item select{
+    width:100%;
+    border:0;
+    outline:0;
+    margin-top:5px;
+    background:transparent;
+    color:var(--text);
+}
 
-    .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 15px;
-    }
+.search-btn{
+    border:0;
+    border-radius:10px;
+    padding:0 18px;
+    background:var(--green-2);
+    color:#fff;
+    font-weight:800;
+}
 
-    .card {
-        background: white;
-        border-radius: 12px;
-        border: 1px solid #eaeaea;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
+/* ---------- Sections ---------- */
+.section{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    padding:58px 0;
+}
 
-    .card-img-wrapper {
-        height: 120px;
-        width: 100%;
-    }
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:25px;
+}
 
-    .card-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
+.kicker{
+    color:var(--green-2);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:900;
+}
 
-    .card-body {
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-    }
+.section h2{font-size:31px;margin-top:5px}
+.link-button{
+    background:none;border:0;color:var(--green-2);
+    font-weight:800;
+}
 
-    .card-title {
-        font-size: 14px;
-        font-weight: bold;
-        margin-bottom: 6px;
-    }
+/* ---------- Categories ---------- */
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:13px;
+}
 
-    .card-desc {
-        font-size: 11px;
-        color: #666;
-        line-height: 1.4;
-        margin-bottom: 12px;
-        flex-grow: 1;
-    }
+.category-card{
+    min-height:145px;
+    border:0;
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(145deg,#1d6e63,#9bb8ae);
+    color:#fff;
+    text-align:left;
+    padding:0;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
 
-    .btn-card {
-        width: 100%;
-        padding: 8px;
-        border: none;
-        border-radius: 6px;
-        font-size: 12px;
-        font-weight: bold;
-        cursor: pointer;
-        background-color: #fdf3e7;
-        color: #d35400;
-    }
+.category-card:hover{
+    transform:translateY(-5px);
+}
 
-    /* --- Main Category Modal --- */
-    .modal-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.6);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-    }
+.category-image{
+    width:100%;
+    height:145px;
+    object-fit:cover;
+    background:linear-gradient(145deg,#2b756b,#a8c9c0);
+}
 
-    .modal-content {
-        background: white;
-        width: 90%;
-        max-width: 650px;
-        border-radius: 12px;
-        padding: 25px;
-        position: relative;
-        max-height: 90vh;
-        overflow-y: auto;
-    }
+.category-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:end;
+    padding:13px;
+    background:linear-gradient(transparent 30%,rgba(0,0,0,.72));
+}
 
-    .modal-close {
-        position: absolute;
-        top: 15px;
-        right: 20px;
-        font-size: 22px;
-        cursor: pointer;
-        color: #666;
-    }
+.category-title{font-weight:800;font-size:13px}
 
-    .sub-experiences {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-        gap: 12px;
-        margin: 15px 0 25px;
-    }
+/* ---------- Activities ---------- */
+.activity-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
 
-    .sub-card {
-        position: relative;
-        height: 110px;
-        border-radius: 8px;
-        overflow: hidden;
-        cursor: pointer;
-        border: 2px solid transparent;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        transition: transform 0.2s;
-    }
+.activity-card,.hotel-card{
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(0,0,0,.03);
+}
 
-    .sub-card:hover {
-        transform: scale(1.03);
-    }
+.card-image{
+    height:190px;
+    width:100%;
+    object-fit:cover;
+    background:linear-gradient(135deg,#075b52,#75a99c);
+}
 
-    .sub-card img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
+.activity-body,.hotel-body{padding:16px}
+.activity-body h3,.hotel-body h3{font-size:16px;margin-bottom:5px}
+.location,.muted{font-size:12px;color:var(--muted)}
+.rating{color:var(--gold);font-size:13px;margin:8px 0}
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+}
+.price{font-weight:900;color:var(--green);font-size:17px}
+.small-btn{
+    border:0;border-radius:8px;
+    padding:9px 13px;
+    color:#fff;background:var(--green-2);
+    font-size:12px;font-weight:800;
+}
 
-    .sub-card-label {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: rgba(0,0,0,0.7);
-        color: white;
-        font-size: 10px;
-        padding: 4px;
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+/* ---------- Hotels ---------- */
+.hotel-section{
+    background:#eaf3f1;
+    width:100%;
+    max-width:none;
+    padding-left:4%;
+    padding-right:4%;
+}
+.hotel-grid{
+    max-width:1250px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+.hotel-distance{font-size:12px;color:var(--green-2);font-weight:700}
+.hotel-price{font-size:15px;font-weight:900;color:var(--green);margin-top:8px}
 
-    /* --- Fullscreen Image Lightbox & Details Modal --- */
-    .fullscreen-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.92);
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        padding: 20px;
-    }
+/* ---------- South Africa feature ---------- */
+.feature{
+    min-height:330px;
+    display:flex;
+    align-items:center;
+    background:
+        linear-gradient(90deg,rgba(4,57,52,.94),rgba(4,57,52,.45)),
+        linear-gradient(135deg,#0b655b,#1a4550);
+    color:#fff;
+}
+.feature-inner{width:92%;max-width:1250px;margin:auto}
+.feature h2{font-size:45px;line-height:1.05;margin:10px 0 15px}
+.feature p{max-width:650px;color:#e3efed}
 
-    .fullscreen-modal-close {
-        position: absolute;
-        top: 20px;
-        right: 30px;
-        font-size: 35px;
-        color: white;
-        cursor: pointer;
-    }
+/* ---------- Footer ---------- */
+footer{
+    background:var(--dark);
+    color:#fff;
+    padding:48px 4%;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:35px;
+}
+footer h3{margin-bottom:12px}
+footer a{display:block;color:#c7d9d6;font-size:13px;margin:7px 0}
 
-    .fullscreen-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        max-width: 800px;
-        width: 100%;
-    }
+/* ---------- Modal ---------- */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    background:rgba(0,0,0,.76);
+    padding:25px;
+    overflow:auto;
+}
+.modal.show{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.modal-box{
+    width:min(980px,100%);
+    background:#fff;
+    border-radius:18px;
+    padding:28px;
+    position:relative;
+}
+.close{
+    position:absolute;
+    top:12px;
+    right:18px;
+    border:0;background:none;
+    font-size:28px;color:#567;
+}
+.booking-layout{
+    display:grid;
+    grid-template-columns:1.35fr .75fr;
+    gap:25px;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+.form-group{margin-top:12px}
+.form-group label{
+    display:block;font-size:12px;font-weight:800;margin-bottom:5px;
+}
+.form-group input,.form-group select,.form-group textarea{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:11px;
+    outline:0;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    border-color:var(--green-2);
+}
+textarea{min-height:75px;resize:vertical}
+.summary{
+    background:#eef6f4;
+    border-radius:12px;
+    padding:18px;
+}
+.summary-image{
+    width:100%;
+    height:145px;
+    object-fit:cover;
+    border-radius:9px;
+    margin:12px 0;
+    background:linear-gradient(135deg,#075b52,#88afa5);
+}
+.confirm-btn{
+    width:100%;
+    border:0;border-radius:9px;
+    padding:13px;
+    background:var(--green);
+    color:#fff;font-weight:900;
+    margin-top:18px;
+}
 
-    .fullscreen-img {
-        max-width: 100%;
-        max-height: 50vh;
-        border-radius: 10px;
-        object-fit: contain;
-        box-shadow: 0 5px 25px rgba(0,0,0,0.5);
-    }
+/* ---------- Confirmation ---------- */
+.confirmation{text-align:center;padding:30px}
+.success{
+    width:70px;height:70px;border-radius:50%;
+    background:#d9f5e8;color:var(--green-2);
+    display:grid;place-items:center;
+    margin:0 auto 15px;
+    font-size:40px;font-weight:900;
+}
 
-    .details-box {
-        background: #ffffff;
-        width: 100%;
-        margin-top: 20px;
-        padding: 20px;
-        border-radius: 10px;
-        color: #333;
-    }
+/* ---------- Admin ---------- */
+.admin-panel{
+    width:min(1200px,95%);
+    background:#fff;
+    border-radius:16px;
+    padding:25px;
+}
+.admin-tabs{
+    display:flex;gap:8px;margin:15px 0 20px;
+}
+.admin-tabs button{
+    border:1px solid var(--border);
+    background:#fff;border-radius:8px;
+    padding:9px 13px;font-weight:800;
+}
+.admin-tabs button.active{
+    background:var(--green);color:#fff;
+}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+.admin-form{
+    border:1px solid var(--border);
+    padding:18px;border-radius:12px;
+}
+.admin-form h3{margin-bottom:8px}
+.file-note{
+    font-size:11px;color:var(--muted);
+    margin-top:5px;
+}
+.admin-list{
+    display:grid;gap:9px;
+    margin-top:15px;
+}
+.admin-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:10px;
+    gap:10px;
+}
+.admin-row img{
+    width:65px;height:45px;
+    object-fit:cover;border-radius:6px;
+}
+.danger{
+    background:#a72c2c;color:#fff;
+    border:0;border-radius:7px;
+    padding:7px 10px;font-size:11px;
+}
+.secondary{
+    background:#fff;color:var(--green);
+    border:1px solid var(--green);
+    border-radius:7px;padding:8px 11px;
+}
 
-    .details-box h3 {
-        color: #0d5c3a;
-        margin-bottom: 10px;
-        font-size: 18px;
-    }
+/* ---------- Toast ---------- */
+.toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:var(--dark);
+    color:#fff;
+    padding:13px 18px;
+    border-radius:9px;
+    z-index:5000;
+    opacity:0;
+    transform:translateY(20px);
+    pointer-events:none;
+    transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
 
-    .detail-item {
-        font-size: 13px;
-        margin-bottom: 6px;
-        line-height: 1.4;
-    }
-
-    .detail-item strong {
-        color: #111;
-    }
-
-    /* Dynamic Form Grid */
-    .modal-form {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 12px;
-    }
-
-    .col-6 { grid-column: span 6; }
-    .col-3 { grid-column: span 3; }
-
-    .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .form-group label {
-        font-size: 11px;
-        color: #666;
-        font-weight: bold;
-    }
-
-    .form-group input, .form-group select {
-        width: 100%;
-        height: 38px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        padding: 0 10px;
-        font-size: 13px;
-        background-color: white;
-    }
-
-    .btn-submit {
-        grid-column: span 6;
-        height: 42px;
-        background-color: #0d5c3a;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 10px;
-    }
-    </style>
+/* ---------- Responsive ---------- */
+@media(max-width:1000px){
+    .nav-links{display:none}
+    .search-box{grid-template-columns:1fr 1fr}
+    .category-grid{grid-template-columns:repeat(3,1fr)}
+    .activity-grid,.hotel-grid{grid-template-columns:repeat(2,1fr)}
+    .booking-layout{grid-template-columns:1fr}
+    footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+    .hero-inner{padding:55px 0 70px}
+    .search-box{grid-template-columns:1fr}
+    .search-item{border-right:0;border-bottom:1px solid var(--border)}
+    .category-grid,.activity-grid,.hotel-grid{grid-template-columns:1fr}
+    .form-grid,.admin-grid{grid-template-columns:1fr}
+    .feature h2{font-size:34px}
+    footer{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Header / Navbar -->
-    <div class="navbar">
-        <div class="nav-logo">
-            <div class="logo-icon">W</div>
-            <span>WanderX Tourist</span>
+<!-- =========================================================
+     NAVIGATION
+     ========================================================= -->
+<header class="navbar">
+    <a class="brand" href="#home">
+        <div class="brand-mark">▲</div>
+        <div>
+            <h2>WanderXplore</h2>
+            <small>Discover • Book • Explore</small>
         </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Explore</a>
+        <a href="#activities">Activities</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div>
+        <button class="login-btn" onclick="showToast('Login can be connected to the backend later.')">Login</button>
+        <button id="adminBtn"  class="admin-btn" onclick="openAdmin()">Admin</button>
+    </div>
+</header>
+
+
+<!-- ========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+
         
-        <div class="search-bar">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search activities, places, experiences...">
+        <p class="hero-kicker">🇿🇦 SOUTH AFRICA AWAITS</p>
+
+        <h1>
+            Explore South Africa.<br>
+            Your <span>adventure</span> starts here.
+        </h1>
+
+        <p class="hero-copy">
+            Discover amazing activities, breathtaking destinations
+            and accommodation across South Africa — all in one place.
+        </p>
+
+        <div class="search-box">
+
+            <div class="search-item">
+                <label for="where">WHERE TO?</label>
+                <input id="where" type="text" placeholder="Cape Town, Kruger, Durban...">
+            </div>
+
+            <div class="search-item">
+                <label for="searchCategory">ACTIVITY</label>
+                <select id="searchCategory">
+                    <option value="all">All Activities</option>
+                    <option value="Safari">Safari</option>
+                    <option value="Hiking & Adventure">Hiking & Adventure</option>
+                    <option value="Beaches & Water">Beaches & Water</option>
+                    <option value="Culture & Heritage">Culture & Heritage</option>
+                    <option value="Food & Wine">Food & Wine</option>
+                    <option value="City Experiences">City Experiences</option>
+                </select>
+            </div>
+
+            <div class="search-item">
+                <label for="searchDate">DATE</label>
+                <input id="searchDate" type="date">
+            </div>
+
+            <div class="search-item">
+                <label for="searchGuests">GUESTS</label>
+                <select id="searchGuests">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5+ Guests</option>
+                </select>
+            </div>
+
+            <button class="search-btn" onclick="searchActivities()">
+                Explore activities 🔍
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     CATEGORY SECTION
+     ========================================================= -->
+<section class="section" id="destinations">
+
+    <div class="section-heading">
+        <div>
+            <p class="kicker">DISCOVER</p>
+            <h2>Explore by Category</h2>
         </div>
 
-        <div class="user-profile">
-            <div class="notification-icon">
-                <i class="fa-regular fa-bell"></i>
-                <span class="badge">0</span>
-            </div>
-            <div class="profile-info">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User" class="avatar">
-                <div class="user-details">
-                    <span class="user-name">Olwethu Thusi</span>
-                    <span class="user-role">Explorer</span>
-                </div>
+        <button class="link-button" onclick="showAllActivities()">
+            View all activities →
+        </button>
+    </div>
+
+    <div class="category-grid" id="categoryGrid"></div>
+</section>
+
+
+<!-- =========================================================
+     ACTIVITIES
+     ========================================================= -->
+<section class="section" id="activities">
+
+    <div class="section-heading">
+        <div>
+            <p class="kicker">EXPERIENCES</p>
+            <h2 id="activityHeading">Available Activities</h2>
+        </div>
+
+        <button class="link-button" onclick="showAllActivities()">
+            Show all →
+        </button>
+    </div>
+
+    <div class="activity-grid" id="activityGrid"></div>
+</section>
+
+
+<!-- =========================================================
+     HOTELS
+     ========================================================= -->
+<section class="hotel-section" id="hotels">
+
+    <div class="section" style="padding-bottom:0">
+        <div class="section-heading">
+            <div>
+                <p class="kicker">STAY NEAR YOUR ACTIVITY</p>
+                <h2>Recommended Hotels</h2>
             </div>
         </div>
     </div>
 
-    <!-- Main Container -->
-    <div class="container">
-        <div class="hero-banner">
-            <div class="hero-content">
-                <div class="hero-subtitle">Welcome back, Olwethu! 👋</div>
-                <h1 class="hero-title">Explore WanderXPlore</h1>
-                <p class="hero-desc">Discover top attractions and local experiences.</p>
+    <div class="section" style="padding-top:0">
+        <div class="hotel-grid" id="hotelGrid"></div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     SOUTH AFRICA FEATURE
+     ========================================================= -->
+<section class="feature" id="about">
+    <div class="feature-inner">
+        <p class="kicker" style="color:#8fe2d2">SOUTH AFRICA</p>
+        <h2>One country.<br>Endless adventures.</h2>
+        <p>
+            From the mountains of Cape Town to the wildlife of Kruger,
+            the beaches of Durban and the Garden Route, WanderXplore
+            helps you discover experiences worth remembering.
+        </p>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+    <div>
+        <h2>WanderXplore</h2>
+        <p style="color:#c7d9d6;margin-top:8px">
+            Discover • Book • Explore
+        </p>
+        <p style="color:#c7d9d6;margin-top:12px">
+            Your next adventure starts here.
+        </p>
+    </div>
+
+    <div>
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#activities">Activities</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#hotels">Hotels</a>
+    </div>
+
+    <div>
+        <h3>Support</h3>
+        <a href="#">FAQ</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div>
+        <h3>South Africa 🇿🇦</h3>
+        <p style="color:#c7d9d6">
+            More than a destination —<br>
+            it's a feeling.
+        </p>
+    </div>
+</footer>
+
+
+<!-- =========================================================
+     BOOKING MODAL
+     ========================================================= -->
+<div class="modal" id="bookingModal">
+    <div class="modal-box">
+
+        <button class="close" onclick="closeBooking()">×</button>
+
+        <div class="booking-layout">
+
+            <div>
+                <p class="kicker">WANDERXPLORE</p>
+                <h2>Book your adventure</h2>
+                <p class="muted" style="margin-top:5px">
+                    Enter your details to complete the booking.
+                </p>
+
+                <form id="bookingForm">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">FIRST NAME *</label>
+                            <input id="firstName" required placeholder="Enter first name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">LAST NAME *</label>
+                            <input id="lastName" required placeholder="Enter last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">EMAIL *</label>
+                        <input id="email" type="email" required placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">PHONE NUMBER *</label>
+                        <input id="phone" type="tel" required placeholder="+27 72 123 4567">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="bookingDate">DATE *</label>
+                            <input id="bookingDate" type="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingGuests">GUESTS *</label>
+                            <select id="bookingGuests">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialRequests">SPECIAL REQUIREMENTS</label>
+                        <textarea id="specialRequests" placeholder="Any special requests?"></textarea>
+                    </div>
+
+                    <label style="display:block;margin-top:13px;font-size:12px">
+                        <input type="checkbox" required>
+                        I agree to the Terms & Conditions.
+                    </label>
+
+                    <button class="confirm-btn" type="submit">
+                        Confirm booking
+                    </button>
+                </form>
+            </div>
+
+            <aside class="summary">
+                <h3>Booking Summary</h3>
+
+                <img id="summaryImage" class="summary-image" alt="Selected activity">
+
+                <h3 id="summaryName">Activity name</h3>
+                <p id="summaryLocation" class="location">Location</p>
+
+                <p style="margin-top:12px;font-size:13px">
+                    📅 <span id="summaryDate">Select date</span>
+                </p>
+
+                <p style="font-size:13px">
+                    👥 <span id="summaryGuest">2</span> guests
+                </p>
+
+                <hr style="border:0;border-top:1px solid #d7e6e2;margin:15px 0">
+
+                <div class="card-bottom">
+                    <span>Activity price</span>
+                    <strong id="summaryPrice">R0</strong>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     CONFIRMATION MODAL
+     ========================================================= -->
+<div class="modal" id="confirmationModal">
+    <div class="modal-box confirmation">
+
+        <div class="success">✓</div>
+
+        <h2>Booking confirmed!</h2>
+
+        <p style="margin-top:8px">
+            Your adventure has been booked successfully.
+        </p>
+
+        <p style="margin-top:15px">
+            Booking reference:
+            <strong id="bookingReference">WX-0000</strong>
+        </p>
+
+        <button class="confirm-btn" style="max-width:260px" onclick="closeConfirmation()">
+            Done
+        </button>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     ADMIN MODAL
+     This is a FRONT-END admin demonstration.
+     It stores changes in the browser using localStorage.
+     A real production admin system needs a server/database.
+     ========================================================= -->
+<div class="modal" id="adminModal">
+    <div class="admin-panel">
+
+        <button class="close" onclick="closeAdmin()">X</button>
+
+        <p class="kicker">WANDERXPLORE ADMIN</p>
+        <h2>Manage website content</h2>
+        <p class="muted">
+            Add activities, add hotel information and choose a hero image
+            from your computer. Changes are saved in this browser.
+        </p>
+
+        <div class="admin-tabs">
+            <button class="active" onclick="switchAdminTab('activitiesAdmin',this)">
+                Activities
+            </button>
+            <button onclick="switchAdminTab('hotelsAdmin',this)">
+                Hotels
+            </button>
+            <button onclick="switchAdminTab('heroAdmin',this)">
+                Hero image
+            </button>
+        </div>
+
+        <!-- Activities admin -->
+        <div class="admin-section active" id="activitiesAdmin">
+            <div class="admin-grid">
+
+                <form class="admin-form" id="activityAdminForm">
+
+                    <h3>Add an activity</h3>
+
+                    <div class="form-group">
+                        <label>ACTIVITY NAME</label>
+                        <input id="adminActivityName" required placeholder="Example: Table Mountain Hike">
+                    </div>
+
+                    <div class="form-group">
+                        <label>CATEGORY</label>
+                        <select id="adminActivityCategory">
+                            <option>Safari</option>
+                            <option>Hiking & Adventure</option>
+                            <option>Beaches & Water</option>
+                            <option>Culture & Heritage</option>
+                            <option>Food & Wine</option>
+                            <option>City Experiences</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>LOCATION</label>
+                        <input id="adminActivityLocation" required placeholder="Cape Town, Western Cape">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>PRICE (R)</label>
+                            <input id="adminActivityPrice" type="number" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>DURATION</label>
+                            <input id="adminActivityDuration" placeholder="4 Hours" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>PICTURE FROM YOUR COMPUTER</label>
+                        
+                        <input type="file" id="adminActivityImage" name="adminActivityImages[]" multiple accept="image/*>
+" >
+                        <p class="file-note">
+                            Select a local JPG/PNG/WebP image. The browser stores a copy for this demo.
+                        </p>
+                    </div>
+
+                    <button class="confirm-btn" type="submit">
+                        Add activity
+                    </button>
+                </form>
+
+                <div>
+                    <h3>Current activities</h3>
+                    <div class="admin-list" id="adminActivityList"></div>
+                </div>
             </div>
         </div>
 
-        <div class="section-header">
-            <h2>Top Activities & Experiences</h2>
-        </div>
-         
-        <div class="cards-grid">
-            <div class="card">
-                <div class="card-img-wrapper">
-                    <img src="IMGSSS/Big 5 one.jpg" class="card-img" alt="Safari">
-                </div>
-                <div class="card-body">
-                    <div class="card-title">🦁 Safari / Game Drive</div>
-                    <div class="card-desc">Travel through a game reserve in a vehicle to see wild animals in their natural environment.</div>
-                    <button class="btn-card" onclick="openCategoryModal('safari')">Book Now &rarr;</button>
+        <!-- Hotels admin -->
+        <div class="admin-section" id="hotelsAdmin">
+            <div class="admin-grid">
+
+                <form class="admin-form" id="hotelAdminForm">
+
+                    <h3>Add a hotel</h3>
+
+                    <div class="form-group">
+                        <label>HOTEL NAME</label>
+                        <input id="adminHotelName" required placeholder="Example: The Table Bay Hotel">
+                    </div>
+
+                    <div class="form-group">
+                        <label>LOCATION</label>
+                        <input id="adminHotelLocation" required placeholder="Cape Town">
+                    </div>
+
+                    <div class="form-group">
+                        <label>DISTANCE FROM ACTIVITY</label>
+                        <input id="adminHotelDistance" required placeholder="2.1 km from activity">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>RATING</label>
+                            <input id="adminHotelRating" type="number" min="0" max="5" step=".1" value="4.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label>PRICE / NIGHT (R)</label>
+                            <input id="adminHotelPrice" type="number" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>PICTURE FROM YOUR COMPUTER</label>
+                        <input id="adminHotelImage" type="file"name="adminHotelImages[]" multiple  accept="image/*">
+                    </div>
+
+                    <button class="confirm-btn" type="submit">
+                        Add hotel
+                    </button>
+                </form>
+
+                <div>
+                    <h3>Current hotels</h3>
+                    <div class="admin-list" id="adminHotelList"></div>
                 </div>
             </div>
+        </div>
 
-            <div class="card">
-                <div class="card-img-wrapper">
-                    <img src="IMGSSS/Dragnesburg Mountains.jpg" class="card-img" alt="Mountain">
-                </div>
-                <div class="card-body">
-                    <div class="card-title">🏔️ Mountain Tour</div>
-                    <div class="card-desc">Explore breathtaking mountain ranges with guided tours.</div>
-                    <button class="btn-card" onclick="openCategoryModal('mountain')">Book Now &rarr;</button>
-                </div>
+        <!-- Hero admin -->
+        <div class="admin-section" id="heroAdmin">
+            <div class="admin-form">
+
+                <h3>Choose your hero banner image</h3>
+
+                <p class="muted" style="margin:8px 0 12px">
+                    Select the wide South African image you want behind
+                    “Explore South Africa”.
+                </p>
+
+                <input id="heroImageInput" type="file"name="heroImageInputs[]" multiple  accept="image/*">
+
+                <p class="file-note">
+                    Recommended: a wide landscape image such as 16:9 or wider.
+                </p>
+
+                <button class="confirm-btn" style="max-width:240px" onclick="removeHeroImage()">
+                    Remove hero image
+                </button>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Category Popup Modal -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            
-            <div style="margin-bottom: 15px;">
-                <h2 id="modal-title">Activity Title</h2>
-                <span style="font-size: 12px; color: #666;">Click any picture below to view full details</span>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+/* =========================================================
+   WANDERXPLORE JAVASCRIPT
+   ========================================================= */
+
+/* ---------- Default data ---------- */
+
+const defaultActivities = [
+    {
+        id: 1,
+        name: "Table Mountain Hike",
+        category: "Hiking & Adventure",
+        location: "Cape Town, Western Cape",
+        price: 850,
+        duration: "4 Hours",
+        rating: 4.9,
+        reviews: 120
+    },
+    {
+        id: 2,
+        name: "Durban Ocean Adventure",
+        category: "Beaches & Water",
+        location: "Durban, KwaZulu-Natal",
+        price: 650,
+        duration: "2 Hours",
+        rating: 4.7,
+        reviews: 86
+    },
+    {
+        id: 3,
+        name: "Kruger Safari",
+        category: "Safari",
+        location: "Kruger National Park",
+        price: 1850,
+        duration: "Full Day",
+        rating: 4.8,
+        reviews: 215
+    },
+    {
+        id: 4,
+        name: "Garden Route Kayaking",
+        category: "Beaches & Water",
+        location: "Garden Route, Western Cape",
+        price: 750,
+        duration: "3 Hours",
+        rating: 4.8,
+        reviews: 92
+    },
+    {
+        id: 5,
+        name: "Soweto Heritage Tour",
+        category: "Culture & Heritage",
+        location: "Soweto, Gauteng",
+        price: 550,
+        duration: "3 Hours",
+        rating: 4.7,
+        reviews: 71
+    },
+    {
+        id: 6,
+        name: "Cape Winelands Experience",
+        category: "Food & Wine",
+        location: "Stellenbosch, Western Cape",
+        price: 1200,
+        duration: "Full Day",
+        rating: 4.9,
+        reviews: 104
+    },
+    {
+        id: 7,
+        name: "Johannesburg City Experience",
+        category: "City Experiences",
+        location: "Johannesburg, Gauteng",
+        price: 700,
+        duration: "4 Hours",
+        rating: 4.6,
+        reviews: 58
+    },
+    {
+        id: 8,
+        name: "Hluhluwe Wildlife Safari",
+        category: "Safari",
+        location: "KwaZulu-Natal",
+        price: 1600,
+        duration: "Full Day",
+        rating: 4.8,
+        reviews: 89
+    }
+];
+
+const defaultHotels = [
+    {
+        id: 1,
+        name: "The Table Bay Hotel",
+        location: "Cape Town",
+        distance: "2.1 km from activity",
+        rating: 4.8,
+        price: 2800
+    },
+    {
+        id: 2,
+        name: "Radisson Blu Hotel",
+        location: "Durban",
+        distance: "1.5 km from activity",
+        rating: 4.6,
+        price: 1950
+    },
+    {
+        id: 3,
+        name: "Protea Hotel Kruger Gate",
+        location: "Kruger",
+        distance: "3.2 km from activity",
+        rating: 4.7,
+        price: 2350
+    },
+    {
+        id: 4,
+        name: "The Wilderness Hotel",
+        location: "Garden Route",
+        distance: "1.8 km from activity",
+        rating: 4.6,
+        price: 2100
+    }
+];
+
+const categories = [
+    {name:"Safari", icon:"🦁"},
+    {name:"Hiking & Adventure", icon:"🥾"},
+    {name:"Beaches & Water", icon:"🌊"},
+    {name:"Culture & Heritage", icon:"🎨"},
+    {name:"Food & Wine", icon:"🍷"},
+    {name:"City Experiences", icon:"🏙️"}
+];
+
+
+/* ---------- Browser storage ---------- */
+
+let activities = loadData("wanderxploreActivities", defaultActivities);
+let hotels = loadData("wanderxploreHotels", defaultHotels);
+let selectedActivity = null;
+
+function loadData(key, fallback){
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+}
+
+function saveData(){
+    localStorage.setItem("wanderxploreActivities", JSON.stringify(activities));
+    localStorage.setItem("wanderxploreHotels", JSON.stringify(hotels));
+}
+
+
+/* ---------- Image helpers ---------- */
+
+function imageFor(item){
+    return item.image || "";
+}
+
+function setHeroImage(dataURL){
+    if(!dataURL) return;
+    localStorage.setItem("wanderxploreHero", dataURL);
+    applyHeroImage();
+}
+
+function applyHeroImage(){
+    const hero = document.querySelector(".hero");
+    const saved = localStorage.getItem("wanderxploreHero");
+
+    if(saved){
+        hero.classList.add("has-image");
+        hero.style.backgroundImage =
+            "linear-gradient(90deg,rgba(0,35,35,.62),rgba(0,35,35,.20)),url('" + saved + "')";
+    }
+}
+
+function removeHeroImage(){
+    localStorage.removeItem("wanderxploreHero");
+    const hero = document.querySelector(".hero");
+    hero.classList.remove("has-image");
+    hero.style.backgroundImage = "";
+    showToast("Hero image removed.");
+}
+
+
+/* ---------- Category cards ---------- */
+
+function renderCategories(){
+    const grid = document.getElementById("categoryGrid");
+
+    grid.innerHTML = categories.map(category => `
+        <button class="category-card"
+                onclick="filterCategory('${escapeAttribute(category.name)}')">
+
+            <div class="category-image"
+                 style="display:grid;place-items:center;font-size:50px">
+                ${category.icon}
             </div>
 
-            <!-- Dynamic Sub-Experiences Grid (Clickable Images) -->
-            <div class="sub-experiences" id="sub-experiences"></div>
-
-            <!-- Registration Form with Dynamic Dropdowns -->
-            <form class="modal-form" onsubmit="event.preventDefault();">
-                <h3 class="col-6" style="font-size: 14px; margin-bottom: 5px;">Express Your Interest</h3>
-                
-                <div class="form-group col-3">
-                    <label>Selected Activity</label>
-                    <select id="modal-select" onchange="updateFormDropdowns(this.value)"></select>
-                </div>
-
-                <div class="form-group col-3">
-                    <label>Province</label>
-                    <select id="province-select"></select>
-                </div>
-
-                <div class="form-group col-3">
-                    <label>Person Type</label>
-                    <select id="person-type-select"></select>
-                </div>
-
-                <div class="form-group col-3">
-                    <label>Entrance Price</label>
-                    <select id="price-select"></select>
-                </div>
-
-                <div class="form-group col-3">
-                    <label>Number of People</label>
-                    <select id="people-count-select"></select>
-                </div>
-
-                <div class="form-group col-3">
-                    <label>Preferred Date</label>
-                    <input type="date">
-                </div>
-
-                <button type="submit" class="btn-submit">Submit Interest</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Fullscreen Image & Details Lightbox Modal -->
-    <div class="fullscreen-modal" id="fullscreen-modal">
-        <span class="fullscreen-modal-close" onclick="closeFullscreenModal()">&times;</span>
-        <div class="fullscreen-container">
-            <img src="" id="fullscreen-img" class="fullscreen-img" alt="Full Image">
-            <div class="details-box">
-                <h3 id="detail-title"></h3>
-                <div class="detail-item"><strong>Province:</strong> <span id="detail-province"></span></div>
-                <div class="detail-item"><strong>Type:</strong> <span id="detail-type"></span></div>
-                <div class="detail-item"><strong>Options:</strong> <span id="detail-options"></span></div>
-                <div class="detail-item"><strong>Entrance:</strong> <span id="detail-entrance"></span></div>
+            <div class="category-overlay">
+                <span class="category-title">${category.name}</span>
             </div>
+        </button>
+    `).join("");
+}
+
+
+/* ---------- Activities ---------- */
+
+function renderActivities(list = activities){
+    const grid = document.getElementById("activityGrid");
+
+    if(!list.length){
+        grid.innerHTML = `
+            <div style="grid-column:1/-1;background:#fff;padding:30px;border-radius:12px">
+                <h3>No activities found</h3>
+                <p class="muted" style="margin-top:5px">
+                    Try another category, location or search term.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = list.map(activity => `
+        <article class="activity-card">
+
+            <div class="card-image"
+                 style="${activity.image ? "background-image:url('" + activity.image + "');background-size:cover;background-position:center" : "display:grid;place-items:center;color:white;font-size:42px"}">
+                ${activity.image ? "" : "📍"}
+            </div>
+
+            <div class="activity-body">
+
+                <h3>${escapeHTML(activity.name)}</h3>
+
+                <p class="location">
+                    📍 ${escapeHTML(activity.location)}
+                </p>
+
+                <p class="rating">
+                    ★ ${activity.rating} (${activity.reviews || 0} reviews)
+                </p>
+
+                <p class="muted">
+                    ⏱ ${escapeHTML(activity.duration)}
+                </p>
+
+                <div class="card-bottom">
+                    <span class="price">R${Number(activity.price).toLocaleString()}</span>
+
+                    <button class="small-btn"
+                            onclick="openBooking(${activity.id})">
+                        Book now
+                    </button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
+function showAllActivities(){
+    document.getElementById("activityHeading").textContent = "Available Activities";
+    renderActivities(activities);
+    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
+}
+
+function filterCategory(category){
+    document.getElementById("activityHeading").textContent = category;
+
+    const filtered = activities.filter(
+        activity => activity.category === category
+    );
+
+    renderActivities(filtered);
+
+    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
+}
+
+function searchActivities(){
+    const location = document.getElementById("where").value.trim().toLowerCase();
+    const category = document.getElementById("searchCategory").value;
+
+    const results = activities.filter(activity => {
+        const locationMatch =
+            !location ||
+            activity.location.toLowerCase().includes(location) ||
+            activity.name.toLowerCase().includes(location);
+
+        const categoryMatch =
+            category === "all" ||
+            activity.category === category;
+
+        return locationMatch && categoryMatch;
+    });
+
+    document.getElementById("activityHeading").textContent =
+        results.length ? "Search Results" : "No Results";
+
+    renderActivities(results);
+
+    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
+}
+
+
+/* ---------- Hotels ---------- */
+
+function renderHotels(){
+    const grid = document.getElementById("hotelGrid");
+
+    grid.innerHTML = hotels.map(hotel => `
+        <article class="hotel-card">
+
+            <div class="card-image"
+                 style="${hotel.image ? "background-image:url('" + hotel.image + "');background-size:cover;background-position:center" : "display:grid;place-items:center;color:white;font-size:42px"}">
+                ${hotel.image ? "" : "🏨"}
+            </div>
+
+            <div class="hotel-body">
+                <h3>${escapeHTML(hotel.name)}</h3>
+                <p class="location">📍 ${escapeHTML(hotel.location)}</p>
+                <p class="hotel-distance">${escapeHTML(hotel.distance)}</p>
+                <p class="rating">★ ${hotel.rating}</p>
+                <p class="hotel-price">
+                    From R${Number(hotel.price).toLocaleString()} / night
+                </p>
+            </div>
+        </article>
+    `).join("");
+}
+
+
+/* ---------- Booking ---------- */
+
+function openBooking(activityId){
+    selectedActivity = activities.find(a => a.id === activityId);
+
+    if(!selectedActivity) return;
+
+    document.getElementById("summaryName").textContent = selectedActivity.name;
+    document.getElementById("summaryLocation").textContent =
+        "📍 " + selectedActivity.location;
+
+    document.getElementById("summaryPrice").textContent =
+        "R" + Number(selectedActivity.price).toLocaleString();
+
+    const image = document.getElementById("summaryImage");
+
+    if(selectedActivity.image){
+        image.src = selectedActivity.image;
+        image.style.display = "block";
+    }else{
+        image.removeAttribute("src");
+        image.style.display = "none";
+    }
+
+    document.getElementById("bookingModal").classList.add("show");
+}
+
+function closeBooking(){
+    document.getElementById("bookingModal").classList.remove("show");
+}
+
+document.getElementById("bookingGuests").addEventListener("change", function(){
+    document.getElementById("summaryGuest").textContent = this.value;
+});
+
+document.getElementById("bookingDate").addEventListener("change", function(){
+    document.getElementById("summaryDate").textContent =
+        this.value || "Select date";
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    if(!selectedActivity) return;
+
+    const bookingReference =
+        "WX-" + Math.floor(1000 + Math.random() * 9000);
+
+    const booking = {
+        reference: bookingReference,
+        customer:{
+            firstName:document.getElementById("firstName").value,
+            lastName:document.getElementById("lastName").value,
+            email:document.getElementById("email").value,
+            phone:document.getElementById("phone").value
+        },
+        activity:{
+            id:selectedActivity.id,
+            name:selectedActivity.name,
+            price:selectedActivity.price
+        },
+        date:document.getElementById("bookingDate").value,
+        guests:document.getElementById("bookingGuests").value,
+        specialRequests:document.getElementById("specialRequests").value,
+        createdAt:new Date().toISOString()
+    };
+
+    const existingBookings =
+        JSON.parse(localStorage.getItem("wanderxploreBookings") || "[]");
+
+    existingBookings.push(booking);
+
+    localStorage.setItem(
+        "wanderxploreBookings",
+        JSON.stringify(existingBookings)
+    );
+
+    document.getElementById("bookingReference").textContent =
+        bookingReference;
+
+    document.getElementById("bookingModal").classList.remove("show");
+    document.getElementById("confirmationModal").classList.add("show");
+
+    this.reset();
+    document.getElementById("summaryGuest").textContent = "2";
+    document.getElementById("summaryDate").textContent = "Select date";
+});
+
+function closeConfirmation(){
+    document.getElementById("confirmationModal").classList.remove("show");
+}
+
+
+/* ---------- Admin ---------- */
+
+function openAdmin(){
+    renderAdminLists();
+    document.getElementById("adminModal").classList.add("show");
+}
+
+function closeAdmin(){
+    document.getElementById("adminModal").classList.remove("show");
+}
+
+function switchAdminTab(id, button){
+    document.querySelectorAll(".admin-section")
+        .forEach(section => section.classList.remove("active"));
+
+    document.querySelectorAll(".admin-tabs button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+document.getElementById("activityAdminForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const file =
+        document.getElementById("adminActivityImage").files[0];
+
+    readImage(file).then(image => {
+
+        const newActivity = {
+            id:Date.now(),
+            name:document.getElementById("adminActivityName").value,
+            category:document.getElementById("adminActivityCategory").value,
+            location:document.getElementById("adminActivityLocation").value,
+            price:Number(document.getElementById("adminActivityPrice").value),
+            duration:document.getElementById("adminActivityDuration").value,
+            rating:5,
+            reviews:0,
+            image:image
+        };
+
+        activities.push(newActivity);
+        saveData();
+
+        renderActivities();
+        renderAdminLists();
+
+        this.reset();
+
+        showToast("Activity added successfully.");
+    });
+});
+
+document.getElementById("hotelAdminForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const file =
+        document.getElementById("adminHotelImage").files[0];
+
+    readImage(file).then(image => {
+
+        const newHotel = {
+            id:Date.now(),
+            name:document.getElementById("adminHotelName").value,
+            location:document.getElementById("adminHotelLocation").value,
+            distance:document.getElementById("adminHotelDistance").value,
+            rating:Number(document.getElementById("adminHotelRating").value),
+            price:Number(document.getElementById("adminHotelPrice").value),
+            image:image
+        };
+
+        hotels.push(newHotel);
+        saveData();
+
+        renderHotels();
+        renderAdminLists();
+
+        this.reset();
+
+        showToast("Hotel added successfully.");
+    });
+});
+
+document.getElementById("heroImageInput").addEventListener("change", function(){
+    const file = this.files[0];
+
+    if(!file) return;
+
+    readImage(file).then(image => {
+        setHeroImage(image);
+        showToast("Hero image updated.");
+    });
+});
+
+
+function renderAdminLists(){
+
+    const activityList =
+        document.getElementById("adminActivityList");
+
+    activityList.innerHTML = activities.map(activity => `
+        <div class="admin-row">
+
+            <div style="display:flex;align-items:center;gap:10px">
+                ${activity.image
+                    ? `<img src="${activity.image}" alt="">`
+                    : `<div style="width:65px;height:45px;border-radius:6px;background:#dcebe8;display:grid;place-items:center">📍</div>`
+                }
+
+                <div>
+                    <strong>${escapeHTML(activity.name)}</strong>
+                    <div class="muted">${escapeHTML(activity.category)}</div>
+                </div>
+            </div>
+
+            <button class="danger"
+                    onclick="deleteActivity(${activity.id})">
+                Delete
+            </button>
         </div>
-    </div>
-
-  <script>
-
-    // =====================================================
-    // FIXED OPTIONS
-    // =====================================================
-
-    const personTypes = [
-        "Adult (18+ yrs)",
-        "Teenager (13-17 yrs)",
-        "Child (Under 12 yrs)",
-        "SADC Adult",
-        "International Adult"
-    ];
-
-    const groupSizes = [
-        "1 Person",
-        "2 People",
-        "3 People",
-        "4 People",
-        "5 People",
-        "6+ Group Booking"
-    ];
+    `).join("");
 
 
-    // =====================================================
-    // ACTIVITIES FROM DATABASE
-    // =====================================================
+    const hotelList =
+        document.getElementById("adminHotelList");
 
-    let activityData = {};
+    hotelList.innerHTML = hotels.map(hotel => `
+        <div class="admin-row">
 
-    let currentItems = [];
-
-
-    // =====================================================
-    // GET ACTIVITIES FROM SQL SERVER
-    // =====================================================
-
-    async function loadActivities() {
-
-        try {
-
-            const response = await fetch('/api/activities');
-
-            const data = await response.json();
-
-
-            if (!data.success) {
-
-                console.error(
-                    'Activities could not be loaded.'
-                );
-
-                return;
-
-            }
-
-
-            // Clear old activity data
-
-            activityData = {};
-
-
-            // Put database activities into categories
-
-            data.activities.forEach(function(activity) {
-
-                let categoryKey =
-                    activity.Category
-                        .toLowerCase()
-                        .trim();
-
-
-                // Convert category names to the
-                // keys used by the existing page
-
-                if (
-                    categoryKey.includes('safari')
-                ) {
-
-                    categoryKey = 'safari';
-
+            <div style="display:flex;align-items:center;gap:10px">
+                ${hotel.image
+                    ? `<img src="${hotel.image}" alt="">`
+                    : `<div style="width:65px;height:45px;border-radius:6px;background:#dcebe8;display:grid;place-items:center">🏨</div>`
                 }
 
-                else if (
-                    categoryKey.includes('mountain')
-                ) {
+                <div>
+                    <strong>${escapeHTML(hotel.name)}</strong>
+                    <div class="muted">${escapeHTML(hotel.location)}</div>
+                </div>
+            </div>
 
-                    categoryKey = 'mountain';
+            <button class="danger"
+                    onclick="deleteHotel(${hotel.id})">
+                Delete
+            </button>
+        </div>
+    `).join("");
+}
 
-                }
+function deleteActivity(id){
+    activities = activities.filter(activity => activity.id !== id);
+    saveData();
+    renderActivities();
+    renderAdminLists();
+    showToast("Activity removed.");
+}
 
-                else if (
-                    categoryKey.includes('beach')
-                ) {
-
-                    categoryKey = 'beach';
-
-                }
-
-                else if (
-                    categoryKey.includes('adventure')
-                ) {
-
-                    categoryKey = 'adventure';
-
-                }
-
-                else if (
-                    categoryKey.includes('culture')
-                ) {
-
-                    categoryKey = 'culture';
-
-                }
+function deleteHotel(id){
+    hotels = hotels.filter(hotel => hotel.id !== id);
+    saveData();
+    renderHotels();
+    renderAdminLists();
+    showToast("Hotel removed.");
+}
 
 
-                // Create category if it doesn't exist
+/* ---------- Local image reader ---------- */
 
-                if (!activityData[categoryKey]) {
+function readImage(file){
 
-                    activityData[categoryKey] = {
+    if(!file){
+        return Promise.resolve("");
+    }
 
-                        title:
-                            activity.Category,
+    return new Promise((resolve,reject) => {
 
-                        items: []
+        const reader = new FileReader();
 
-                    };
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
 
-                }
-
-
-                // Add activity to category
-
-                activityData[categoryKey].items.push({
-
-                    title:
-                        activity.Title,
-
-                    Province:
-                        activity.Province,
-
-                    Type:
-                        activity.ActivityType,
-
-                    options:
-                        activity.ActivityOptions,
-
-                    Entrance:
-                        activity.Entrance,
-
-                    img:
-                        activity.ImageURL
-
-                });
-
-            });
+        reader.readAsDataURL(file);
+    });
+}
 
 
-            console.log(
-                'Activities loaded from database:',
-                activityData
-            );
+/* ---------- Small security/helper functions ---------- */
+
+function escapeHTML(value){
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+function escapeAttribute(value){
+    return String(value).replaceAll("'","\\'");
+}
 
 
+/* ---------- Toast ---------- */
+
+let toastTimer;
+
+function showToast(message){
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },3000);
+}
+
+
+/* ---------- Close modal when clicking outside ---------- */
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", function(event){
+
+        if(event.target === modal){
+            modal.classList.remove("show");
         }
 
-        catch (error) {
+    });
 
-            console.error(
-                'Error loading activities:',
-                error
-            );
+});
 
-        }
 
-    }
+/* ---------- Initial page load ---------- */
 
-
-    // =====================================================
-    // OPEN CATEGORY MODAL
-    // =====================================================
-
-    function openCategoryModal(categoryKey) {
-
-        const data =
-            activityData[categoryKey];
-
-
-        if (!data) {
-
-            alert(
-                'There are no activities in this category yet.'
-            );
-
-            return;
-
-        }
-
-
-        if (
-            !data.items ||
-            data.items.length === 0
-        ) {
-
-            alert(
-                'There are no activities in this category yet.'
-            );
-
-            return;
-
-        }
-
-
-        currentItems =
-            data.items;
-
-
-        document.getElementById(
-            'modal-title'
-        ).textContent =
-            data.title;
-
-
-        const grid =
-            document.getElementById(
-                'sub-experiences'
-            );
-
-
-        const select =
-            document.getElementById(
-                'modal-select'
-            );
-
-
-        grid.innerHTML = '';
-
-        select.innerHTML = '';
-
-
-        // =================================================
-        // CREATE ACTIVITY OPTIONS
-        // =================================================
-
-        currentItems.forEach(
-            function(item, index) {
-
-
-                // Dropdown option
-
-                const option =
-                    document.createElement(
-                        'option'
-                    );
-
-
-                option.value =
-                    index;
-
-
-                option.textContent =
-                    item.title;
-
-
-                select.appendChild(
-                    option
-                );
-
-
-                // Image card
-
-                const card =
-                    document.createElement(
-                        'div'
-                    );
-
-
-                card.className =
-                    'sub-card';
-
-
-                // Image
-
-                const img =
-                    document.createElement(
-                        'img'
-                    );
-
-
-                img.src =
-                    item.img;
-
-
-                img.alt =
-                    item.title;
-
-
-                // Activity name
-
-                const label =
-                    document.createElement(
-                        'div'
-                    );
-
-
-                label.className =
-                    'sub-card-label';
-
-
-                label.textContent =
-                    item.title;
-
-
-                // Put image and label
-                // inside card
-
-                card.appendChild(
-                    img
-                );
-
-
-                card.appendChild(
-                    label
-                );
-
-
-                // When image is clicked
-
-                card.onclick =
-                    function() {
-
-                        select.value =
-                            index;
-
-                        updateFormDropdowns(
-                            index
-                        );
-
-                        openFullscreenView(
-                            item
-                        );
-
-                    };
-
-
-                grid.appendChild(
-                    card
-                );
-
-            }
-        );
-
-
-        // Fill fixed dropdowns
-
-        populateStaticDropdowns();
-
-
-        // Load first activity
-
-        updateFormDropdowns(0);
-
-
-        // Open modal
-
-        document.getElementById(
-            'modal'
-        ).style.display =
-            'flex';
-
-    }
-
-
-    // =====================================================
-    // PERSON TYPE + GROUP SIZE
-    // =====================================================
-
-    function populateStaticDropdowns() {
-
-
-        // Person type
-
-        const personSelect =
-            document.getElementById(
-                'person-type-select'
-            );
-
-
-        personSelect.innerHTML = '';
-
-
-        personTypes.forEach(
-            function(type) {
-
-                const opt =
-                    document.createElement(
-                        'option'
-                    );
-
-
-                opt.value =
-                    type;
-
-
-                opt.textContent =
-                    type;
-
-
-                personSelect.appendChild(
-                    opt
-                );
-
-            }
-        );
-
-
-        // Number of people
-
-        const peopleSelect =
-            document.getElementById(
-                'people-count-select'
-            );
-
-
-        peopleSelect.innerHTML = '';
-
-
-        groupSizes.forEach(
-            function(size) {
-
-                const opt =
-                    document.createElement(
-                        'option'
-                    );
-
-
-                opt.value =
-                    size;
-
-
-                opt.textContent =
-                    size;
-
-
-                peopleSelect.appendChild(
-                    opt
-                );
-
-            }
-        );
-
-    }
-
-
-    // =====================================================
-    // UPDATE FORM DROPDOWNS
-    // =====================================================
-
-    function updateFormDropdowns(itemIndex) {
-
-        const item =
-            currentItems[itemIndex];
-
-
-        if (!item) {
-
-            return;
-
-        }
-
-
-        // =================================================
-        // PROVINCE
-        // =================================================
-
-        const provinceSelect =
-            document.getElementById(
-                'province-select'
-            );
-
-
-        provinceSelect.innerHTML = '';
-
-
-        const provOpt =
-            document.createElement(
-                'option'
-            );
-
-
-        provOpt.value =
-            item.Province;
-
-
-        provOpt.textContent =
-            item.Province;
-
-
-        provinceSelect.appendChild(
-            provOpt
-        );
-
-
-        // =================================================
-        // ENTRANCE / PRICES
-        // =================================================
-
-        const priceSelect =
-            document.getElementById(
-                'price-select'
-            );
-
-
-        priceSelect.innerHTML = '';
-
-
-        // Split prices using commas
-
-        const priceEntries =
-            item.Entrance.split(',');
-
-
-        priceEntries.forEach(
-            function(entry) {
-
-                const trimmed =
-                    entry.trim();
-
-
-                const opt =
-                    document.createElement(
-                        'option'
-                    );
-
-
-                opt.value =
-                    trimmed;
-
-
-                opt.textContent =
-                    trimmed;
-
-
-                priceSelect.appendChild(
-                    opt
-                );
-
-            }
-        );
-
-    }
-
-
-    // =====================================================
-    // FULLSCREEN ACTIVITY DETAILS
-    // =====================================================
-
-    function openFullscreenView(item) {
-
-        document.getElementById(
-            'fullscreen-img'
-        ).src =
-            item.img;
-
-
-        document.getElementById(
-            'detail-title'
-        ).textContent =
-            item.title;
-
-
-        document.getElementById(
-            'detail-province'
-        ).textContent =
-            item.Province;
-
-
-        document.getElementById(
-            'detail-type'
-        ).textContent =
-            item.Type;
-
-
-        document.getElementById(
-            'detail-options'
-        ).textContent =
-            item.options;
-
-
-        document.getElementById(
-            'detail-entrance'
-        ).textContent =
-            item.Entrance;
-
-
-        document.getElementById(
-            'fullscreen-modal'
-        ).style.display =
-            'flex';
-
-    }
-
-
-    // =====================================================
-    // CLOSE FULLSCREEN
-    // =====================================================
-
-    function closeFullscreenModal() {
-
-        document.getElementById(
-            'fullscreen-modal'
-        ).style.display =
-            'none';
-
-    }
-
-
-    // =====================================================
-    // CLOSE CATEGORY MODAL
-    // =====================================================
-
-    function closeModal() {
-
-        document.getElementById(
-            'modal'
-        ).style.display =
-            'none';
-
-    }
-
-
-    // =====================================================
-    // LOAD DATABASE ACTIVITIES WHEN PAGE OPENS
-    // =====================================================
-
-    loadActivities();
+renderCategories();
+renderActivities();
+renderHotels();
+renderAdminLists();
+applyHeroImage();
 
 </script>
+
 </body>
 </html>
