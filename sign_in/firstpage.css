@@ -1,0 +1,148 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+
+.slideshow {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background images */
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* Show the active image */
+.slide.active {
+    opacity: 1;
+}
+
+/* Dark layer over the image */ 
+.overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.4); 
+}
+
+/* Navigation */ 
+.navigation { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 25px 50px; 
+    color: white; 
+} 
+
+/*Top */
+.logo_title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logoImg img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.logo_title h1 { 
+    font-size: 30px; 
+} 
+
+.loginLinks { 
+    display: flex; 
+    gap: 30px; 
+} 
+
+.loginLinks a { 
+    color: white; 
+    text-decoration: none; 
+    font-size: 16px; 
+} 
+
+/* Main heading - CENTER */ 
+#main_content { 
+    position: absolute; 
+    top: 30%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    color: white; 
+    text-align: center; 
+} 
+
+#main_content h1 { 
+    font-size: 50px; 
+    letter-spacing: 3px; 
+} 
+
+/* Destination - LEFT */ 
+.destination { 
+    position: absolute; 
+    left: 60px; 
+    bottom: 120px; 
+    color: white; 
+} 
+
+#dest_heading { 
+    font-size: 35px; 
+    margin-bottom: 10px; 
+} 
+
+#dest_descript { 
+    font-size: 18px; 
+} 
+
+/* Dots - LEFT, underneath destination */ 
+.dots { 
+    position: absolute; 
+    left: 60px; 
+    bottom: 70px; 
+    display: flex; 
+    gap: 10px; 
+} 
+
+.dot, .dot_active { 
+    width: 10px; 
+    height: 10px; 
+    border-radius: 50%; 
+    display: block; 
+} 
+
+.dot { 
+    background: white; 
+    opacity: 0.5; 
+    cursor: pointer;
+} 
+
+.dot_active { 
+    background: white; 
+    opacity: 1; 
+    transform: scale(1.3);
+}
+
+
+button{
+    cursor: pointer;
+}

@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    color: rgb(0, 0, 0);
+
+}
+
+/* Everything inside the content */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Sign-in section */
+.sign_in {
+    margin-top: 20px;
+}
+
+/* Email and password rows */
+.signinbox {
+    position: relative;
+    width: 350px;
+    margin-bottom: 10px;
+}
+
+/* Put the icon inside the input */
+.icon {
+    display: inline-block;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    
+    transform: translateY(-50%);
+
+    font-size: 18px;
+    z-index: 1;
+}
+
+/* Email and password inputs */
+#emailInput,
+#passwordInput {
+    width: 350px;
+    height: 35px;
+
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+
+    font-size: medium;
+    padding: 0 50px;
+}
+
+/* Remember me + Forgot password */
+.passwordbox {
+    width: 350px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 0 auto 15px auto;
+}
+
+/* Remember me */
+#Remember {
+    font-size: medium;
+}
+
+/* Checkbox */
+#Remember input[type="checkbox"] {
+    accent-color: green;
+}
+
+/* Forgot password button */
+#passwordresetbtn {
+    background: none;
+    border: none;
+
+    font-weight: bold;
+    font-size: medium;
+}
+
+/* Sign In button */
+#signInBtn {
+    width: 350px;
+    height: 35px;
+
+    background-color: green;
+
+    border-radius: 5px;
+    border: none;
+
+    font-weight: bold;
+    font-size: large;
+}
+
+/* OR */
+#or {
+    margin: 20px 0;
+}
+
+/* Sign-up section */
+.signUpbox {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Sign Up button */
+#signUptn {
+    background: none;
+    border: none;
+
+    color: green;
+    font-weight: bolder;
+    font-size: large;
+}
+
+/* All buttons */
+button {
+    cursor: pointer;
+}
