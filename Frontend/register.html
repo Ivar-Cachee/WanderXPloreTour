@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register to WanderXPlore</title>
+</head>
+<style>
+     * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+        body {
+        min-height: 100vh;
+        background-color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    
+    .main-container {
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    
+    .slide-images {
+        width: 50%;
+        height: 100%;
+    }
+
+    .slide {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+    }
+
+    
+    .app-container {
+        width: 50%;
+        height: 100%;
+        background-color: WHITE;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        align-content: center; 
+        gap: 15px;
+        padding: 60px;
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-3 { grid-column: span 3; }
+    .col-2 { grid-column: span 2; }
+    .col-1 { grid-column: span 1; }
+    
+    .box {
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        height: 45px;  
+    }
+
+    .button {
+        width: 100%;
+        height: 45px;
+        background-color: #0d5c3a;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .logo{
+        text-align: right;
+    
+    }
+    .Icon-wrapper {
+        position: relative;
+        grid-column: span 6;
+    }
+
+    .Icon {
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        transform: translateY(-50%);
+        color: #888;
+    }
+
+    .Icon-wrapper input {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .Icon-wrapper .toggle-password {
+        position: absolute;
+        right: 14px;                
+        top: 50%;
+        transform: translateY(-50%);
+        color: grey;
+        cursor: pointer;             
+    }
+</style>
+<body>
+    <div class="main-container">
+        <div class="slide-images">
+            <img src="images/logo.jpeg" alt="logo" class="slide">
+        </div>
+        <div class="app-container">
+            <div class="logo col-6">
+                <label style="color: green;">
+                <img src="images/logo.jpeg" alt="Logo" style="width: 50px; border-radius: 50%;">WanderXPlore
+                </label>
+            </div>
+            <h2 class="col-6">Create Account</h2>
+            <p class="col-6">Sign up to start your adventure with WanderX.</p>
+            <div class="Icon-wrapper col-6">
+                <i class="fa-solid fa-user Icon"></i>
+                <input type="text" placeholder="Create Username"  id="Username" class="box">
+            </div>
+            <div class="Icon-wrapper col-6">
+                <i class="fa-solid fa-envelope Icon"></i>
+                <input type="email" placeholder="Enter your Email" id="Email" class="box">
+            </div>
+            <div class="Icon-wrapper col-6">
+                <i class="fa-solid fa-lock Icon"></i>
+                <input type="password" placeholder="Create Password" id="Password" class="box">
+            </div>
+            <div class="Icon-wrapper col-6">
+                <i class="fa-solid fa-lock Icon"></i>
+                <input type="password" placeholder="Confirm Password" id="ConfirmPassword" class="box">
+            </div>
+            <button id="registerbutton" class="button col-6">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </button>
+        </div>
+    <script>
+       
+
+        document.getElementById('registerbutton').addEventListener('click', function() {
+            const username = document.getElementById('Username').value;
+            const email = document.getElementById('Email').value;
+            const password = document.getElementById('Password').value;
+            const confirmPassword = document.getElementById('ConfirmPassword').value;
+
+            if (!username || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+        fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                email: email,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Registration successful!');
+            } else {
+                alert('Registration failed.');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred during registration.');
+        });
+
+        
+        });
+
+
+
+
+    </script>
+</body>
+</html>

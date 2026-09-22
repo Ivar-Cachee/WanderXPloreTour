@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderX Tourist - Durban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8faf9;
+        color: #333;
+        padding-bottom: 40px;
+    }
+
+    /* --- Navbar --- */
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #ffffff;
+        padding: 15px 40px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+        font-size: 18px;
+        color: #0d5c3a;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+        background-color: #0d5c3a;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .search-bar {
+        position: relative;
+        width: 450px;
+    }
+
+    .search-bar input {
+        width: 100%;
+        padding: 10px 15px 10px 40px;
+        border-radius: 20px;
+        border: 1px solid #eee;
+        background-color: #f5f5f5;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .search-bar .fa-magnifying-glass {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .notification-icon {
+        position: relative;
+        color: #555;
+        cursor: pointer;
+    }
+
+    .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #e74c3c;
+        color: white;
+        font-size: 10px;
+        padding: 2px 5px;
+        border-radius: 50%;
+    }
+
+    .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-details {
+        display: flex;
+        flex-direction: column;
+        font-size: 13px;
+    }
+
+    .user-name {
+        font-weight: bold;
+        color: #222;
+    }
+
+    .user-role {
+        font-size: 11px;
+        color: #777;
+    }
+
+    /* --- Container & Banner --- */
+    .container {
+        max-width: 1200px;
+        margin: 25px auto;
+        padding: 0 20px;
+    }
+
+    .hero-banner {
+        position: relative;
+        height: 280px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('IMGSSS/Garden In SA.jpg') center/cover;
+        display: flex;
+        align-items: center;
+        padding: 40px;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 450px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .hero-desc {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    /* --- Grid Section --- */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin: 30px 0 20px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+        color: #1a1a1a;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #eaeaea;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .card-img-wrapper {
+        height: 120px;
+        width: 100%;
+    }
+
+    .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .card-title {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+
+    .card-desc {
+        font-size: 11px;
+        color: #666;
+        line-height: 1.4;
+        margin-bottom: 12px;
+        flex-grow: 1;
+    }
+
+    .btn-card {
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #fdf3e7;
+        color: #d35400;
+    }
+
+    /* --- Main Category Modal --- */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 650px;
+        border-radius: 12px;
+        padding: 25px;
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 22px;
+        cursor: pointer;
+        color: #666;
+    }
+
+    .sub-experiences {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+        margin: 15px 0 25px;
+    }
+
+    .sub-card {
+        position: relative;
+        height: 110px;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .sub-card:hover {
+        transform: scale(1.03);
+    }
+
+    .sub-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .sub-card-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        font-size: 10px;
+        padding: 4px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* --- Fullscreen Image Lightbox & Details Modal --- */
+    .fullscreen-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.92);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 20px;
+    }
+
+    .fullscreen-modal-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 35px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .fullscreen-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 800px;
+        width: 100%;
+    }
+
+    .fullscreen-img {
+        max-width: 100%;
+        max-height: 50vh;
+        border-radius: 10px;
+        object-fit: contain;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    }
+
+    .details-box {
+        background: #ffffff;
+        width: 100%;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 10px;
+        color: #333;
+    }
+
+    .details-box h3 {
+        color: #0d5c3a;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .detail-item {
+        font-size: 13px;
+        margin-bottom: 6px;
+        line-height: 1.4;
+    }
+
+    .detail-item strong {
+        color: #111;
+    }
+
+    /* Dynamic Form Grid */
+    .modal-form {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-3 { grid-column: span 3; }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .form-group label {
+        font-size: 11px;
+        color: #666;
+        font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+        width: 100%;
+        height: 38px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 0 10px;
+        font-size: 13px;
+        background-color: white;
+    }
+
+    .btn-submit {
+        grid-column: span 6;
+        height: 42px;
+        background-color: #0d5c3a;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <div class="navbar">
+        <div class="nav-logo">
+            <div class="logo-icon">W</div>
+            <span>WanderX Tourist</span>
+        </div>
+        
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search activities, places, experiences...">
+        </div>
+
+        <div class="user-profile">
+            <div class="notification-icon">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge">0</span>
+            </div>
+            <div class="profile-info">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User" class="avatar">
+                <div class="user-details">
+                    <span class="user-name">Olwethu Thusi</span>
+                    <span class="user-role">Explorer</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <div class="hero-subtitle">Welcome back, Olwethu! 👋</div>
+                <h1 class="hero-title">Explore WanderXPlore</h1>
+                <p class="hero-desc">Discover top attractions and local experiences.</p>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2>Top Activities & Experiences</h2>
+        </div>
+         
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="IMGSSS/Big 5 one.jpg" class="card-img" alt="Safari">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">🦁 Safari / Game Drive</div>
+                    <div class="card-desc">Travel through a game reserve in a vehicle to see wild animals in their natural environment.</div>
+                    <button class="btn-card" onclick="openCategoryModal('safari')">Book Now &rarr;</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="IMGSSS/Dragnesburg Mountains.jpg" class="card-img" alt="Mountain">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">🏔️ Mountain Tour</div>
+                    <div class="card-desc">Explore breathtaking mountain ranges with guided tours.</div>
+                    <button class="btn-card" onclick="openCategoryModal('mountain')">Book Now &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Popup Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            
+            <div style="margin-bottom: 15px;">
+                <h2 id="modal-title">Activity Title</h2>
+                <span style="font-size: 12px; color: #666;">Click any picture below to view full details</span>
+            </div>
+
+            <!-- Dynamic Sub-Experiences Grid (Clickable Images) -->
+            <div class="sub-experiences" id="sub-experiences"></div>
+
+            <!-- Registration Form with Dynamic Dropdowns -->
+            <form class="modal-form" onsubmit="event.preventDefault();">
+                <h3 class="col-6" style="font-size: 14px; margin-bottom: 5px;">Express Your Interest</h3>
+                
+                <div class="form-group col-3">
+                    <label>Selected Activity</label>
+                    <select id="modal-select" onchange="updateFormDropdowns(this.value)"></select>
+                </div>
+
+                <div class="form-group col-3">
+                    <label>Province</label>
+                    <select id="province-select"></select>
+                </div>
+
+                <div class="form-group col-3">
+                    <label>Person Type</label>
+                    <select id="person-type-select"></select>
+                </div>
+
+                <div class="form-group col-3">
+                    <label>Entrance Price</label>
+                    <select id="price-select"></select>
+                </div>
+
+                <div class="form-group col-3">
+                    <label>Number of People</label>
+                    <select id="people-count-select"></select>
+                </div>
+
+                <div class="form-group col-3">
+                    <label>Preferred Date</label>
+                    <input type="date">
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Interest</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image & Details Lightbox Modal -->
+    <div class="fullscreen-modal" id="fullscreen-modal">
+        <span class="fullscreen-modal-close" onclick="closeFullscreenModal()">&times;</span>
+        <div class="fullscreen-container">
+            <img src="" id="fullscreen-img" class="fullscreen-img" alt="Full Image">
+            <div class="details-box">
+                <h3 id="detail-title"></h3>
+                <div class="detail-item"><strong>Province:</strong> <span id="detail-province"></span></div>
+                <div class="detail-item"><strong>Type:</strong> <span id="detail-type"></span></div>
+                <div class="detail-item"><strong>Options:</strong> <span id="detail-options"></span></div>
+                <div class="detail-item"><strong>Entrance:</strong> <span id="detail-entrance"></span></div>
+            </div>
+        </div>
+    </div>
+
+  <script>
+
+    // =====================================================
+    // FIXED OPTIONS
+    // =====================================================
+
+    const personTypes = [
+        "Adult (18+ yrs)",
+        "Teenager (13-17 yrs)",
+        "Child (Under 12 yrs)",
+        "SADC Adult",
+        "International Adult"
+    ];
+
+    const groupSizes = [
+        "1 Person",
+        "2 People",
+        "3 People",
+        "4 People",
+        "5 People",
+        "6+ Group Booking"
+    ];
+
+
+    // =====================================================
+    // ACTIVITIES FROM DATABASE
+    // =====================================================
+
+    let activityData = {};
+
+    let currentItems = [];
+
+
+    // =====================================================
+    // GET ACTIVITIES FROM SQL SERVER
+    // =====================================================
+
+    async function loadActivities() {
+
+        try {
+
+            const response = await fetch('/api/activities');
+
+            const data = await response.json();
+
+
+            if (!data.success) {
+
+                console.error(
+                    'Activities could not be loaded.'
+                );
+
+                return;
+
+            }
+
+
+            // Clear old activity data
+
+            activityData = {};
+
+
+            // Put database activities into categories
+
+            data.activities.forEach(function(activity) {
+
+                let categoryKey =
+                    activity.Category
+                        .toLowerCase()
+                        .trim();
+
+
+                // Convert category names to the
+                // keys used by the existing page
+
+                if (
+                    categoryKey.includes('safari')
+                ) {
+
+                    categoryKey = 'safari';
+
+                }
+
+                else if (
+                    categoryKey.includes('mountain')
+                ) {
+
+                    categoryKey = 'mountain';
+
+                }
+
+                else if (
+                    categoryKey.includes('beach')
+                ) {
+
+                    categoryKey = 'beach';
+
+                }
+
+                else if (
+                    categoryKey.includes('adventure')
+                ) {
+
+                    categoryKey = 'adventure';
+
+                }
+
+                else if (
+                    categoryKey.includes('culture')
+                ) {
+
+                    categoryKey = 'culture';
+
+                }
+
+
+                // Create category if it doesn't exist
+
+                if (!activityData[categoryKey]) {
+
+                    activityData[categoryKey] = {
+
+                        title:
+                            activity.Category,
+
+                        items: []
+
+                    };
+
+                }
+
+
+                // Add activity to category
+
+                activityData[categoryKey].items.push({
+
+                    title:
+                        activity.Title,
+
+                    Province:
+                        activity.Province,
+
+                    Type:
+                        activity.ActivityType,
+
+                    options:
+                        activity.ActivityOptions,
+
+                    Entrance:
+                        activity.Entrance,
+
+                    img:
+                        activity.ImageURL
+
+                });
+
+            });
+
+
+            console.log(
+                'Activities loaded from database:',
+                activityData
+            );
+
+
+        }
+
+        catch (error) {
+
+            console.error(
+                'Error loading activities:',
+                error
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // OPEN CATEGORY MODAL
+    // =====================================================
+
+    function openCategoryModal(categoryKey) {
+
+        const data =
+            activityData[categoryKey];
+
+
+        if (!data) {
+
+            alert(
+                'There are no activities in this category yet.'
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !data.items ||
+            data.items.length === 0
+        ) {
+
+            alert(
+                'There are no activities in this category yet.'
+            );
+
+            return;
+
+        }
+
+
+        currentItems =
+            data.items;
+
+
+        document.getElementById(
+            'modal-title'
+        ).textContent =
+            data.title;
+
+
+        const grid =
+            document.getElementById(
+                'sub-experiences'
+            );
+
+
+        const select =
+            document.getElementById(
+                'modal-select'
+            );
+
+
+        grid.innerHTML = '';
+
+        select.innerHTML = '';
+
+
+        // =================================================
+        // CREATE ACTIVITY OPTIONS
+        // =================================================
+
+        currentItems.forEach(
+            function(item, index) {
+
+
+                // Dropdown option
+
+                const option =
+                    document.createElement(
+                        'option'
+                    );
+
+
+                option.value =
+                    index;
+
+
+                option.textContent =
+                    item.title;
+
+
+                select.appendChild(
+                    option
+                );
+
+
+                // Image card
+
+                const card =
+                    document.createElement(
+                        'div'
+                    );
+
+
+                card.className =
+                    'sub-card';
+
+
+                // Image
+
+                const img =
+                    document.createElement(
+                        'img'
+                    );
+
+
+                img.src =
+                    item.img;
+
+
+                img.alt =
+                    item.title;
+
+
+                // Activity name
+
+                const label =
+                    document.createElement(
+                        'div'
+                    );
+
+
+                label.className =
+                    'sub-card-label';
+
+
+                label.textContent =
+                    item.title;
+
+
+                // Put image and label
+                // inside card
+
+                card.appendChild(
+                    img
+                );
+
+
+                card.appendChild(
+                    label
+                );
+
+
+                // When image is clicked
+
+                card.onclick =
+                    function() {
+
+                        select.value =
+                            index;
+
+                        updateFormDropdowns(
+                            index
+                        );
+
+                        openFullscreenView(
+                            item
+                        );
+
+                    };
+
+
+                grid.appendChild(
+                    card
+                );
+
+            }
+        );
+
+
+        // Fill fixed dropdowns
+
+        populateStaticDropdowns();
+
+
+        // Load first activity
+
+        updateFormDropdowns(0);
+
+
+        // Open modal
+
+        document.getElementById(
+            'modal'
+        ).style.display =
+            'flex';
+
+    }
+
+
+    // =====================================================
+    // PERSON TYPE + GROUP SIZE
+    // =====================================================
+
+    function populateStaticDropdowns() {
+
+
+        // Person type
+
+        const personSelect =
+            document.getElementById(
+                'person-type-select'
+            );
+
+
+        personSelect.innerHTML = '';
+
+
+        personTypes.forEach(
+            function(type) {
+
+                const opt =
+                    document.createElement(
+                        'option'
+                    );
+
+
+                opt.value =
+                    type;
+
+
+                opt.textContent =
+                    type;
+
+
+                personSelect.appendChild(
+                    opt
+                );
+
+            }
+        );
+
+
+        // Number of people
+
+        const peopleSelect =
+            document.getElementById(
+                'people-count-select'
+            );
+
+
+        peopleSelect.innerHTML = '';
+
+
+        groupSizes.forEach(
+            function(size) {
+
+                const opt =
+                    document.createElement(
+                        'option'
+                    );
+
+
+                opt.value =
+                    size;
+
+
+                opt.textContent =
+                    size;
+
+
+                peopleSelect.appendChild(
+                    opt
+                );
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // UPDATE FORM DROPDOWNS
+    // =====================================================
+
+    function updateFormDropdowns(itemIndex) {
+
+        const item =
+            currentItems[itemIndex];
+
+
+        if (!item) {
+
+            return;
+
+        }
+
+
+        // =================================================
+        // PROVINCE
+        // =================================================
+
+        const provinceSelect =
+            document.getElementById(
+                'province-select'
+            );
+
+
+        provinceSelect.innerHTML = '';
+
+
+        const provOpt =
+            document.createElement(
+                'option'
+            );
+
+
+        provOpt.value =
+            item.Province;
+
+
+        provOpt.textContent =
+            item.Province;
+
+
+        provinceSelect.appendChild(
+            provOpt
+        );
+
+
+        // =================================================
+        // ENTRANCE / PRICES
+        // =================================================
+
+        const priceSelect =
+            document.getElementById(
+                'price-select'
+            );
+
+
+        priceSelect.innerHTML = '';
+
+
+        // Split prices using commas
+
+        const priceEntries =
+            item.Entrance.split(',');
+
+
+        priceEntries.forEach(
+            function(entry) {
+
+                const trimmed =
+                    entry.trim();
+
+
+                const opt =
+                    document.createElement(
+                        'option'
+                    );
+
+
+                opt.value =
+                    trimmed;
+
+
+                opt.textContent =
+                    trimmed;
+
+
+                priceSelect.appendChild(
+                    opt
+                );
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // FULLSCREEN ACTIVITY DETAILS
+    // =====================================================
+
+    function openFullscreenView(item) {
+
+        document.getElementById(
+            'fullscreen-img'
+        ).src =
+            item.img;
+
+
+        document.getElementById(
+            'detail-title'
+        ).textContent =
+            item.title;
+
+
+        document.getElementById(
+            'detail-province'
+        ).textContent =
+            item.Province;
+
+
+        document.getElementById(
+            'detail-type'
+        ).textContent =
+            item.Type;
+
+
+        document.getElementById(
+            'detail-options'
+        ).textContent =
+            item.options;
+
+
+        document.getElementById(
+            'detail-entrance'
+        ).textContent =
+            item.Entrance;
+
+
+        document.getElementById(
+            'fullscreen-modal'
+        ).style.display =
+            'flex';
+
+    }
+
+
+    // =====================================================
+    // CLOSE FULLSCREEN
+    // =====================================================
+
+    function closeFullscreenModal() {
+
+        document.getElementById(
+            'fullscreen-modal'
+        ).style.display =
+            'none';
+
+    }
+
+
+    // =====================================================
+    // CLOSE CATEGORY MODAL
+    // =====================================================
+
+    function closeModal() {
+
+        document.getElementById(
+            'modal'
+        ).style.display =
+            'none';
+
+    }
+
+
+    // =====================================================
+    // LOAD DATABASE ACTIVITIES WHEN PAGE OPENS
+    // =====================================================
+
+    loadActivities();
+
+</script>
+</body>
+</html>
