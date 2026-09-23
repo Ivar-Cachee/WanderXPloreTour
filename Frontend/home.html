@@ -1,1701 +1,965 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WanderXplore | South African Activity Booking</title>
 
-<style>
-/* =========================================================
-   WANDERXPLORE
-   One-file version: HTML + CSS + JavaScript
-   No external libraries or images are required.
-   ========================================================= */
+    <meta charset="UTF-8">
 
-:root{
-    --green:#075b52;
-    --green-2:#087f6c;
-    --dark:#073b40;
-    --light:#f3f7f6;
-    --card:#ffffff;
-    --gold:#f0a72f;
-    --text:#173b3f;
-    --muted:#6c7d7c;
-    --border:#dce7e4;
-    --shadow:0 10px 30px rgba(10,50,50,.10);
-}
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-*{box-sizing:border-box;margin:0;padding:0}
+    <meta
+        name="description"
+        content="Discover and book amazing activities across South Africa with WanderXplore."
+    >
 
-html{scroll-behavior:smooth}
+    <title>
+        WanderXplore | South African Activity Booking
+    </title>
 
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:var(--light);
-    color:var(--text);
-}
+    <link
+        rel="stylesheet"
+        href="home.css"
+    >
 
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-
-/* ---------- Header ---------- */
-.navbar{
-    height:74px;
-    background:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 4%;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 2px 15px rgba(0,0,0,.08);
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.brand-mark{
-    width:42px;height:42px;border-radius:50%;
-    display:grid;place-items:center;
-    color:#fff;background:var(--green);
-    font-weight:900;font-size:20px;
-}
-
-.brand h2{font-size:20px;color:var(--green)}
-.brand small{font-size:9px;color:#777;display:block}
-
-.nav-links{display:flex;gap:25px}
-.nav-links a{font-size:13px;font-weight:700}
-.nav-links a:hover{color:var(--green-2)}
-
-.login-btn,.admin-btn{
-    border:0;border-radius:20px;
-    padding:10px 18px;
-    background:var(--green);
-    color:#fff;font-weight:700;
-}
-.admin-btn{background:#173b3f;margin-left:7px}
-
-/* ---------- Hero ---------- */
-.hero{
-    min-height:535px;
-    position:relative;
-    color:#fff;
-    display:flex;
-    align-items:center;
-    overflow:hidden;
-    background:
-        linear-gradient(90deg,rgba(0,35,35,.62),rgba(0,35,35,.20)),
-        linear-gradient(135deg,#075b52,#168c78 48%,#1c4e58);
-}
-
-.hero.has-image{
-    background-size:cover;
-    background-position:center;
-}
-
-.hero-inner{
-    width:92%;
-    max-width:1250px;
-    margin:auto;
-    padding:75px 0 95px;
-}
-
-.hero-kicker{
-    font-size:12px;
-    letter-spacing:2px;
-    font-weight:800;
-    margin-bottom:12px;
-}
-
-.hero h1{
-    font-size:clamp(42px,6vw,70px);
-    line-height:1.02;
-    max-width:760px;
-}
-
-.hero h1 span{
-    color:#ffbd42;
-    font-style:italic;
-}
-
-.hero-copy{
-    max-width:620px;
-    margin-top:15px;
-    font-size:16px;
-}
-
-.search-box{
-    background:#fff;
-    color:var(--text);
-    margin-top:50px;
-    padding:10px;
-    border-radius:15px;
-    display:grid;
-    grid-template-columns:1.35fr 1fr 1fr 1fr auto;
-    gap:7px;
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
-}
-
-.search-item{
-    padding:8px 12px;
-    border-right:1px solid var(--border);
-}
-
-.search-item label{
-    display:block;
-    font-size:10px;
-    font-weight:800;
-    color:#738180;
-}
-
-.search-item input,.search-item select{
-    width:100%;
-    border:0;
-    outline:0;
-    margin-top:5px;
-    background:transparent;
-    color:var(--text);
-}
-
-.search-btn{
-    border:0;
-    border-radius:10px;
-    padding:0 18px;
-    background:var(--green-2);
-    color:#fff;
-    font-weight:800;
-}
-
-/* ---------- Sections ---------- */
-.section{
-    width:92%;
-    max-width:1250px;
-    margin:auto;
-    padding:58px 0;
-}
-
-.section-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:end;
-    margin-bottom:25px;
-}
-
-.kicker{
-    color:var(--green-2);
-    font-size:11px;
-    letter-spacing:2px;
-    font-weight:900;
-}
-
-.section h2{font-size:31px;margin-top:5px}
-.link-button{
-    background:none;border:0;color:var(--green-2);
-    font-weight:800;
-}
-
-/* ---------- Categories ---------- */
-.category-grid{
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    gap:13px;
-}
-
-.category-card{
-    min-height:145px;
-    border:0;
-    border-radius:14px;
-    overflow:hidden;
-    position:relative;
-    background:linear-gradient(145deg,#1d6e63,#9bb8ae);
-    color:#fff;
-    text-align:left;
-    padding:0;
-    box-shadow:var(--shadow);
-    transition:.25s;
-}
-
-.category-card:hover{
-    transform:translateY(-5px);
-}
-
-.category-image{
-    width:100%;
-    height:145px;
-    object-fit:cover;
-    background:linear-gradient(145deg,#2b756b,#a8c9c0);
-}
-
-.category-overlay{
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:end;
-    padding:13px;
-    background:linear-gradient(transparent 30%,rgba(0,0,0,.72));
-}
-
-.category-title{font-weight:800;font-size:13px}
-
-/* ---------- Activities ---------- */
-.activity-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-}
-
-.activity-card,.hotel-card{
-    background:#fff;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-    border:1px solid rgba(0,0,0,.03);
-}
-
-.card-image{
-    height:190px;
-    width:100%;
-    object-fit:cover;
-    background:linear-gradient(135deg,#075b52,#75a99c);
-}
-
-.activity-body,.hotel-body{padding:16px}
-.activity-body h3,.hotel-body h3{font-size:16px;margin-bottom:5px}
-.location,.muted{font-size:12px;color:var(--muted)}
-.rating{color:var(--gold);font-size:13px;margin:8px 0}
-.card-bottom{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:12px;
-}
-.price{font-weight:900;color:var(--green);font-size:17px}
-.small-btn{
-    border:0;border-radius:8px;
-    padding:9px 13px;
-    color:#fff;background:var(--green-2);
-    font-size:12px;font-weight:800;
-}
-
-/* ---------- Hotels ---------- */
-.hotel-section{
-    background:#eaf3f1;
-    width:100%;
-    max-width:none;
-    padding-left:4%;
-    padding-right:4%;
-}
-.hotel-grid{
-    max-width:1250px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-}
-.hotel-distance{font-size:12px;color:var(--green-2);font-weight:700}
-.hotel-price{font-size:15px;font-weight:900;color:var(--green);margin-top:8px}
-
-/* ---------- South Africa feature ---------- */
-.feature{
-    min-height:330px;
-    display:flex;
-    align-items:center;
-    background:
-        linear-gradient(90deg,rgba(4,57,52,.94),rgba(4,57,52,.45)),
-        linear-gradient(135deg,#0b655b,#1a4550);
-    color:#fff;
-}
-.feature-inner{width:92%;max-width:1250px;margin:auto}
-.feature h2{font-size:45px;line-height:1.05;margin:10px 0 15px}
-.feature p{max-width:650px;color:#e3efed}
-
-/* ---------- Footer ---------- */
-footer{
-    background:var(--dark);
-    color:#fff;
-    padding:48px 4%;
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:35px;
-}
-footer h3{margin-bottom:12px}
-footer a{display:block;color:#c7d9d6;font-size:13px;margin:7px 0}
-
-/* ---------- Modal ---------- */
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:3000;
-    background:rgba(0,0,0,.76);
-    padding:25px;
-    overflow:auto;
-}
-.modal.show{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-.modal-box{
-    width:min(980px,100%);
-    background:#fff;
-    border-radius:18px;
-    padding:28px;
-    position:relative;
-}
-.close{
-    position:absolute;
-    top:12px;
-    right:18px;
-    border:0;background:none;
-    font-size:28px;color:#567;
-}
-.booking-layout{
-    display:grid;
-    grid-template-columns:1.35fr .75fr;
-    gap:25px;
-}
-.form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-.form-group{margin-top:12px}
-.form-group label{
-    display:block;font-size:12px;font-weight:800;margin-bottom:5px;
-}
-.form-group input,.form-group select,.form-group textarea{
-    width:100%;
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:11px;
-    outline:0;
-}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-    border-color:var(--green-2);
-}
-textarea{min-height:75px;resize:vertical}
-.summary{
-    background:#eef6f4;
-    border-radius:12px;
-    padding:18px;
-}
-.summary-image{
-    width:100%;
-    height:145px;
-    object-fit:cover;
-    border-radius:9px;
-    margin:12px 0;
-    background:linear-gradient(135deg,#075b52,#88afa5);
-}
-.confirm-btn{
-    width:100%;
-    border:0;border-radius:9px;
-    padding:13px;
-    background:var(--green);
-    color:#fff;font-weight:900;
-    margin-top:18px;
-}
-
-/* ---------- Confirmation ---------- */
-.confirmation{text-align:center;padding:30px}
-.success{
-    width:70px;height:70px;border-radius:50%;
-    background:#d9f5e8;color:var(--green-2);
-    display:grid;place-items:center;
-    margin:0 auto 15px;
-    font-size:40px;font-weight:900;
-}
-
-/* ---------- Admin ---------- */
-.admin-panel{
-    width:min(1200px,95%);
-    background:#fff;
-    border-radius:16px;
-    padding:25px;
-}
-.admin-tabs{
-    display:flex;gap:8px;margin:15px 0 20px;
-}
-.admin-tabs button{
-    border:1px solid var(--border);
-    background:#fff;border-radius:8px;
-    padding:9px 13px;font-weight:800;
-}
-.admin-tabs button.active{
-    background:var(--green);color:#fff;
-}
-.admin-section{display:none}
-.admin-section.active{display:block}
-.admin-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-}
-.admin-form{
-    border:1px solid var(--border);
-    padding:18px;border-radius:12px;
-}
-.admin-form h3{margin-bottom:8px}
-.file-note{
-    font-size:11px;color:var(--muted);
-    margin-top:5px;
-}
-.admin-list{
-    display:grid;gap:9px;
-    margin-top:15px;
-}
-.admin-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border:1px solid var(--border);
-    border-radius:9px;
-    padding:10px;
-    gap:10px;
-}
-.admin-row img{
-    width:65px;height:45px;
-    object-fit:cover;border-radius:6px;
-}
-.danger{
-    background:#a72c2c;color:#fff;
-    border:0;border-radius:7px;
-    padding:7px 10px;font-size:11px;
-}
-.secondary{
-    background:#fff;color:var(--green);
-    border:1px solid var(--green);
-    border-radius:7px;padding:8px 11px;
-}
-
-/* ---------- Toast ---------- */
-.toast{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    background:var(--dark);
-    color:#fff;
-    padding:13px 18px;
-    border-radius:9px;
-    z-index:5000;
-    opacity:0;
-    transform:translateY(20px);
-    pointer-events:none;
-    transition:.25s;
-}
-.toast.show{opacity:1;transform:translateY(0)}
-
-/* ---------- Responsive ---------- */
-@media(max-width:1000px){
-    .nav-links{display:none}
-    .search-box{grid-template-columns:1fr 1fr}
-    .category-grid{grid-template-columns:repeat(3,1fr)}
-    .activity-grid,.hotel-grid{grid-template-columns:repeat(2,1fr)}
-    .booking-layout{grid-template-columns:1fr}
-    footer{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-    .hero-inner{padding:55px 0 70px}
-    .search-box{grid-template-columns:1fr}
-    .search-item{border-right:0;border-bottom:1px solid var(--border)}
-    .category-grid,.activity-grid,.hotel-grid{grid-template-columns:1fr}
-    .form-grid,.admin-grid{grid-template-columns:1fr}
-    .feature h2{font-size:34px}
-    footer{grid-template-columns:1fr}
-}
-</style>
 </head>
+
 
 <body>
 
+
 <!-- =========================================================
      NAVIGATION
-     ========================================================= -->
+========================================================= -->
+
 <header class="navbar">
-    <a class="brand" href="#home">
-        <div class="brand-mark">▲</div>
-        <div>
-            <h2>WanderXplore</h2>
-            <small>Discover • Book • Explore</small>
+
+    <a
+        class="brand"
+        href="#home"
+    >
+
+        <div class="brand-mark">
+            ▲
         </div>
+
+        <div>
+
+            <h2>
+                WanderXplore
+            </h2>
+
+            <small>
+                Discover • Book • Explore
+            </small>
+
+        </div>
+
     </a>
 
+
     <nav class="nav-links">
-        <a href="#home">Explore</a>
-        <a href="#activities">Activities</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#hotels">Hotels</a>
-        <a href="#about">About</a>
+
+        <a href="#home">
+            Explore
+        </a>
+
+        <a href="#activities">
+            Activities
+        </a>
+
+        <a href="#destinations">
+            Destinations
+        </a>
+
+        <a href="#hotels">
+            Hotels
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
     </nav>
 
-    <div>
-        <button class="login-btn" onclick="showToast('Login can be connected to the backend later.')">Login</button>
-        <button id="adminBtn"  class="admin-btn" onclick="openAdmin()">Admin</button>
+
+    <div class="nav-actions">
+
+        <button
+            type="button"
+            class="trip-btn"
+            id="trip-btn"
+        >
+            My Trip
+            (<span id="trip-count">0</span>)
+        </button>
+
+
+        <button
+            type="button"
+            id="login-btn"
+            class="login-btn"
+        >
+            Login
+        </button>
+
     </div>
+
 </header>
 
 
-<!-- ========================================================
+
+<!-- =========================================================
      HERO
-     ========================================================= -->
-<section class="hero" id="home">
+========================================================= -->
+
+<section
+    class="hero"
+    id="home"
+>
+
     <div class="hero-inner">
 
-        
-        <p class="hero-kicker">🇿🇦 SOUTH AFRICA AWAITS</p>
+        <p class="hero-kicker">
+            🇿🇦 SOUTH AFRICA AWAITS
+        </p>
+
 
         <h1>
+
             Explore South Africa.<br>
-            Your <span>adventure</span> starts here.
+
+            Your
+            <span>
+                adventure
+            </span>
+            starts here.
+
         </h1>
 
+
         <p class="hero-copy">
-            Discover amazing activities, breathtaking destinations
-            and accommodation across South Africa — all in one place.
+
+            Discover amazing activities,
+            breathtaking destinations and
+            accommodation across South Africa —
+            all in one place.
+
         </p>
+
 
         <div class="search-box">
 
-            <div class="search-item">
-                <label for="where">WHERE TO?</label>
-                <input id="where" type="text" placeholder="Cape Town, Kruger, Durban...">
-            </div>
 
             <div class="search-item">
-                <label for="searchCategory">ACTIVITY</label>
+
+                <label for="where">
+                    WHERE TO?
+                </label>
+
+                <input
+                    id="where"
+                    type="text"
+                    placeholder="Cape Town, Kruger, Durban..."
+                >
+
+            </div>
+
+
+            <div class="search-item">
+
+                <label for="searchCategory">
+                    ACTIVITY
+                </label>
+
                 <select id="searchCategory">
-                    <option value="all">All Activities</option>
-                    <option value="Safari">Safari</option>
-                    <option value="Hiking & Adventure">Hiking & Adventure</option>
-                    <option value="Beaches & Water">Beaches & Water</option>
-                    <option value="Culture & Heritage">Culture & Heritage</option>
-                    <option value="Food & Wine">Food & Wine</option>
-                    <option value="City Experiences">City Experiences</option>
+
+                    <option value="all">
+                        All Activities
+                    </option>
+
                 </select>
+
             </div>
 
-            <div class="search-item">
-                <label for="searchDate">DATE</label>
-                <input id="searchDate" type="date">
-            </div>
 
             <div class="search-item">
-                <label for="searchGuests">GUESTS</label>
+
+                <label for="searchDate">
+                    DATE
+                </label>
+
+                <input
+                    id="searchDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="search-item">
+
+                <label for="searchGuests">
+                    GUESTS
+                </label>
+
                 <select id="searchGuests">
-                    <option value="1">1 Guest</option>
-                    <option value="2" selected>2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4 Guests</option>
-                    <option value="5">5+ Guests</option>
+
+                    <option value="1">
+                        1 Guest
+                    </option>
+
+                    <option
+                        value="2"
+                        selected
+                    >
+                        2 Guests
+                    </option>
+
+                    <option value="3">
+                        3 Guests
+                    </option>
+
+                    <option value="4">
+                        4 Guests
+                    </option>
+
+                    <option value="5">
+                        5+ Guests
+                    </option>
+
                 </select>
+
             </div>
 
-            <button class="search-btn" onclick="searchActivities()">
+
+            <button
+                type="button"
+                class="search-btn"
+                id="search-btn"
+            >
                 Explore activities 🔍
             </button>
+
         </div>
+
     </div>
+
 </section>
+
 
 
 <!-- =========================================================
-     CATEGORY SECTION
-     ========================================================= -->
-<section class="section" id="destinations">
+     CATEGORIES
+========================================================= -->
+
+<section
+    class="section"
+    id="destinations"
+>
 
     <div class="section-heading">
+
         <div>
-            <p class="kicker">DISCOVER</p>
-            <h2>Explore by Category</h2>
+
+            <p class="kicker">
+                DISCOVER
+            </p>
+
+            <h2>
+                Explore by Category
+            </h2>
+
         </div>
 
-        <button class="link-button" onclick="showAllActivities()">
+
+        <button
+            type="button"
+            class="link-button"
+            id="view-all-categories"
+        >
             View all activities →
         </button>
+
     </div>
 
-    <div class="category-grid" id="categoryGrid"></div>
+
+    <div
+        class="category-grid"
+        id="categoryGrid"
+    >
+
+        <p class="loading">
+            Loading categories...
+        </p>
+
+    </div>
+
 </section>
+
 
 
 <!-- =========================================================
      ACTIVITIES
-     ========================================================= -->
-<section class="section" id="activities">
+========================================================= -->
+
+<section
+    class="section"
+    id="activities"
+>
 
     <div class="section-heading">
+
         <div>
-            <p class="kicker">EXPERIENCES</p>
-            <h2 id="activityHeading">Available Activities</h2>
+
+            <p class="kicker">
+                EXPERIENCES
+            </p>
+
+            <h2 id="activityHeading">
+                Available Activities
+            </h2>
+
         </div>
 
-        <button class="link-button" onclick="showAllActivities()">
+
+        <button
+            type="button"
+            class="link-button"
+            id="show-all"
+        >
             Show all →
         </button>
+
     </div>
 
-    <div class="activity-grid" id="activityGrid"></div>
+
+    <div
+        class="activity-grid"
+        id="activityGrid"
+    >
+
+        <p class="loading">
+            Loading activities...
+        </p>
+
+    </div>
+
 </section>
+
 
 
 <!-- =========================================================
      HOTELS
-     ========================================================= -->
-<section class="hotel-section" id="hotels">
+========================================================= -->
 
-    <div class="section" style="padding-bottom:0">
+<section
+    class="hotel-section"
+    id="hotels"
+>
+
+    <div
+        class="section"
+        style="padding-bottom:0"
+    >
+
         <div class="section-heading">
+
             <div>
-                <p class="kicker">STAY NEAR YOUR ACTIVITY</p>
-                <h2>Recommended Hotels</h2>
+
+                <p class="kicker">
+                    STAY NEAR YOUR ACTIVITY
+                </p>
+
+                <h2>
+                    Recommended Hotels
+                </h2>
+
             </div>
+
         </div>
+
+
+        <div
+            class="hotel-grid"
+            id="hotelGrid"
+        >
+
+            <p class="loading">
+                Loading hotels...
+            </p>
+
+        </div>
+
     </div>
 
-    <div class="section" style="padding-top:0">
-        <div class="hotel-grid" id="hotelGrid"></div>
-    </div>
 </section>
+
+
 
 
 <!-- =========================================================
      SOUTH AFRICA FEATURE
-     ========================================================= -->
-<section class="feature" id="about">
+========================================================= -->
+
+<section class="feature">
+
     <div class="feature-inner">
-        <p class="kicker" style="color:#8fe2d2">SOUTH AFRICA</p>
-        <h2>One country.<br>Endless adventures.</h2>
-        <p>
-            From the mountains of Cape Town to the wildlife of Kruger,
-            the beaches of Durban and the Garden Route, WanderXplore
-            helps you discover experiences worth remembering.
+
+        <p class="kicker">
+            WHY WANDERXPLORE?
         </p>
+
+        <h2>
+            One country.<br>
+            Endless experiences.
+        </h2>
+
+        <p>
+
+            From the beaches of KwaZulu-Natal
+            to wildlife reserves and unforgettable
+            cultural experiences, WanderXplore
+            brings your South African adventure
+            into one place.
+
+        </p>
+
     </div>
+
 </section>
+
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section
+    class="section"
+    id="about"
+>
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="kicker">
+                ABOUT WANDERXPLORE
+            </p>
+
+            <h2>
+                Discover more. Plan better.
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <p>
+
+            WanderXplore is a South African activity
+            booking platform designed to make discovering
+            and planning experiences easier.
+
+        </p>
+
+
+        <p>
+
+            Browse activities, explore destinations,
+            choose your experiences and build your trip
+            in one place.
+
+        </p>
+
+    </div>
+
+</section>
+
 
 
 <!-- =========================================================
      FOOTER
-     ========================================================= -->
+========================================================= -->
+
 <footer>
+
     <div>
-        <h2>WanderXplore</h2>
-        <p style="color:#c7d9d6;margin-top:8px">
+
+        <h3>
+            WanderXplore
+        </h3>
+
+        <p>
             Discover • Book • Explore
         </p>
-        <p style="color:#c7d9d6;margin-top:12px">
-            Your next adventure starts here.
+
+        <p class="footer-description">
+
+            Your gateway to unforgettable
+            South African experiences.
+
         </p>
+
     </div>
 
-    <div>
-        <h3>Explore</h3>
-        <a href="#home">Home</a>
-        <a href="#activities">Activities</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#hotels">Hotels</a>
-    </div>
 
     <div>
-        <h3>Support</h3>
-        <a href="#">FAQ</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Contact</a>
+
+        <h3>
+            Explore
+        </h3>
+
+        <a href="#activities">
+            Activities
+        </a>
+
+        <a href="#destinations">
+            Destinations
+        </a>
+
+        <a href="#hotels">
+            Hotels
+        </a>
+
     </div>
 
+
     <div>
-        <h3>South Africa 🇿🇦</h3>
-        <p style="color:#c7d9d6">
-            More than a destination —<br>
-            it's a feeling.
-        </p>
+
+        <h3>
+            WanderXplore
+        </h3>
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#home">
+            Explore
+        </a>
+
     </div>
+
+
+    <div>
+
+        <h3>
+            Account
+        </h3>
+
+        <a
+            href="#"
+            id="footer-login"
+        >
+            Login
+        </a>
+
+        <a
+            href="#"
+            id="footer-trip"
+        >
+            My Trip
+        </a>
+
+    </div>
+
 </footer>
 
 
-<!-- =========================================================
-     BOOKING MODAL
-     ========================================================= -->
-<div class="modal" id="bookingModal">
-    <div class="modal-box">
-
-        <button class="close" onclick="closeBooking()">×</button>
-
-        <div class="booking-layout">
-
-            <div>
-                <p class="kicker">WANDERXPLORE</p>
-                <h2>Book your adventure</h2>
-                <p class="muted" style="margin-top:5px">
-                    Enter your details to complete the booking.
-                </p>
-
-                <form id="bookingForm">
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="firstName">FIRST NAME *</label>
-                            <input id="firstName" required placeholder="Enter first name">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="lastName">LAST NAME *</label>
-                            <input id="lastName" required placeholder="Enter last name">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">EMAIL *</label>
-                        <input id="email" type="email" required placeholder="you@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone">PHONE NUMBER *</label>
-                        <input id="phone" type="tel" required placeholder="+27 72 123 4567">
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="bookingDate">DATE *</label>
-                            <input id="bookingDate" type="date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="bookingGuests">GUESTS *</label>
-                            <select id="bookingGuests">
-                                <option value="1">1 Guest</option>
-                                <option value="2" selected>2 Guests</option>
-                                <option value="3">3 Guests</option>
-                                <option value="4">4 Guests</option>
-                                <option value="5">5 Guests</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="specialRequests">SPECIAL REQUIREMENTS</label>
-                        <textarea id="specialRequests" placeholder="Any special requests?"></textarea>
-                    </div>
-
-                    <label style="display:block;margin-top:13px;font-size:12px">
-                        <input type="checkbox" required>
-                        I agree to the Terms & Conditions.
-                    </label>
-
-                    <button class="confirm-btn" type="submit">
-                        Confirm booking
-                    </button>
-                </form>
-            </div>
-
-            <aside class="summary">
-                <h3>Booking Summary</h3>
-
-                <img id="summaryImage" class="summary-image" alt="Selected activity">
-
-                <h3 id="summaryName">Activity name</h3>
-                <p id="summaryLocation" class="location">Location</p>
-
-                <p style="margin-top:12px;font-size:13px">
-                    📅 <span id="summaryDate">Select date</span>
-                </p>
-
-                <p style="font-size:13px">
-                    👥 <span id="summaryGuest">2</span> guests
-                </p>
-
-                <hr style="border:0;border-top:1px solid #d7e6e2;margin:15px 0">
-
-                <div class="card-bottom">
-                    <span>Activity price</span>
-                    <strong id="summaryPrice">R0</strong>
-                </div>
-            </aside>
-
-        </div>
-    </div>
-</div>
-
 
 <!-- =========================================================
-     CONFIRMATION MODAL
-     ========================================================= -->
-<div class="modal" id="confirmationModal">
-    <div class="modal-box confirmation">
+     ACTIVITY DETAILS MODAL
+========================================================= -->
 
-        <div class="success">✓</div>
+<div
+    class="modal"
+    id="activity-modal"
+>
 
-        <h2>Booking confirmed!</h2>
+    <div class="modal-box activity-modal-box">
 
-        <p style="margin-top:8px">
-            Your adventure has been booked successfully.
-        </p>
-
-        <p style="margin-top:15px">
-            Booking reference:
-            <strong id="bookingReference">WX-0000</strong>
-        </p>
-
-        <button class="confirm-btn" style="max-width:260px" onclick="closeConfirmation()">
-            Done
+        <button
+            type="button"
+            class="close"
+            id="close-activity-modal"
+        >
+            ×
         </button>
-    </div>
-</div>
 
 
-<!-- =========================================================
-     ADMIN MODAL
-     This is a FRONT-END admin demonstration.
-     It stores changes in the browser using localStorage.
-     A real production admin system needs a server/database.
-     ========================================================= -->
-<div class="modal" id="adminModal">
-    <div class="admin-panel">
+        <div id="activity-modal-content">
 
-        <button class="close" onclick="closeAdmin()">X</button>
+            <h2 id="activity-modal-title">
+                Activity
+            </h2>
 
-        <p class="kicker">WANDERXPLORE ADMIN</p>
-        <h2>Manage website content</h2>
-        <p class="muted">
-            Add activities, add hotel information and choose a hero image
-            from your computer. Changes are saved in this browser.
-        </p>
+            <p
+                id="activity-modal-location"
+                class="location"
+            >
+            </p>
 
-        <div class="admin-tabs">
-            <button class="active" onclick="switchAdminTab('activitiesAdmin',this)">
-                Activities
-            </button>
-            <button onclick="switchAdminTab('hotelsAdmin',this)">
-                Hotels
-            </button>
-            <button onclick="switchAdminTab('heroAdmin',this)">
-                Hero image
-            </button>
-        </div>
 
-        <!-- Activities admin -->
-        <div class="admin-section active" id="activitiesAdmin">
-            <div class="admin-grid">
+            <img
+                id="activity-modal-image"
+                class="activity-modal-image"
+                src=""
+                alt=""
+            >
 
-                <form class="admin-form" id="activityAdminForm">
 
-                    <h3>Add an activity</h3>
+            <p
+                id="activity-modal-description"
+                class="modal-description"
+            >
+            </p>
 
-                    <div class="form-group">
-                        <label>ACTIVITY NAME</label>
-                        <input id="adminActivityName" required placeholder="Example: Table Mountain Hike">
-                    </div>
 
-                    <div class="form-group">
-                        <label>CATEGORY</label>
-                        <select id="adminActivityCategory">
-                            <option>Safari</option>
-                            <option>Hiking & Adventure</option>
-                            <option>Beaches & Water</option>
-                            <option>Culture & Heritage</option>
-                            <option>Food & Wine</option>
-                            <option>City Experiences</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>LOCATION</label>
-                        <input id="adminActivityLocation" required placeholder="Cape Town, Western Cape">
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>PRICE (R)</label>
-                            <input id="adminActivityPrice" type="number" min="0" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>DURATION</label>
-                            <input id="adminActivityDuration" placeholder="4 Hours" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>PICTURE FROM YOUR COMPUTER</label>
-                        
-                        <input type="file" id="adminActivityImage" name="adminActivityImages[]" multiple accept="image/*>
-" >
-                        <p class="file-note">
-                            Select a local JPG/PNG/WebP image. The browser stores a copy for this demo.
-                        </p>
-                    </div>
-
-                    <button class="confirm-btn" type="submit">
-                        Add activity
-                    </button>
-                </form>
+            <div class="activity-modal-details">
 
                 <div>
-                    <h3>Current activities</h3>
-                    <div class="admin-list" id="adminActivityList"></div>
+                    <span>
+                        Price
+                    </span>
+
+                    <strong id="activity-modal-price">
+                        R0.00
+                    </strong>
                 </div>
-            </div>
-        </div>
 
-        <!-- Hotels admin -->
-        <div class="admin-section" id="hotelsAdmin">
-            <div class="admin-grid">
-
-                <form class="admin-form" id="hotelAdminForm">
-
-                    <h3>Add a hotel</h3>
-
-                    <div class="form-group">
-                        <label>HOTEL NAME</label>
-                        <input id="adminHotelName" required placeholder="Example: The Table Bay Hotel">
-                    </div>
-
-                    <div class="form-group">
-                        <label>LOCATION</label>
-                        <input id="adminHotelLocation" required placeholder="Cape Town">
-                    </div>
-
-                    <div class="form-group">
-                        <label>DISTANCE FROM ACTIVITY</label>
-                        <input id="adminHotelDistance" required placeholder="2.1 km from activity">
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>RATING</label>
-                            <input id="adminHotelRating" type="number" min="0" max="5" step=".1" value="4.5">
-                        </div>
-
-                        <div class="form-group">
-                            <label>PRICE / NIGHT (R)</label>
-                            <input id="adminHotelPrice" type="number" min="0" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>PICTURE FROM YOUR COMPUTER</label>
-                        <input id="adminHotelImage" type="file"name="adminHotelImages[]" multiple  accept="image/*">
-                    </div>
-
-                    <button class="confirm-btn" type="submit">
-                        Add hotel
-                    </button>
-                </form>
 
                 <div>
-                    <h3>Current hotels</h3>
-                    <div class="admin-list" id="adminHotelList"></div>
+                    <span>
+                        Duration
+                    </span>
+
+                    <strong id="activity-modal-duration">
+                        —
+                    </strong>
                 </div>
+
+
+                <div>
+                    <span>
+                        Capacity
+                    </span>
+
+                    <strong id="activity-modal-capacity">
+                        —
+                    </strong>
+                </div>
+
             </div>
-        </div>
 
-        <!-- Hero admin -->
-        <div class="admin-section" id="heroAdmin">
-            <div class="admin-form">
 
-                <h3>Choose your hero banner image</h3>
+            <div class="activity-modal-actions">
 
-                <p class="muted" style="margin:8px 0 12px">
-                    Select the wide South African image you want behind
-                    “Explore South Africa”.
-                </p>
-
-                <input id="heroImageInput" type="file"name="heroImageInputs[]" multiple  accept="image/*">
-
-                <p class="file-note">
-                    Recommended: a wide landscape image such as 16:9 or wider.
-                </p>
-
-                <button class="confirm-btn" style="max-width:240px" onclick="removeHeroImage()">
-                    Remove hero image
+                <button
+                    type="button"
+                    class="small-btn"
+                    id="modal-add-trip"
+                >
+                    Add to My Trip
                 </button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
 
-<div class="toast" id="toast"></div>
 
+<!-- =========================================================
+     MY TRIP MODAL
+========================================================= -->
 
-<script>
-/* =========================================================
-   WANDERXPLORE JAVASCRIPT
-   ========================================================= */
+<div
+    class="modal"
+    id="trip-modal"
+>
 
-/* ---------- Default data ---------- */
+    <div class="modal-box trip-modal-box">
 
-const defaultActivities = [
-    {
-        id: 1,
-        name: "Table Mountain Hike",
-        category: "Hiking & Adventure",
-        location: "Cape Town, Western Cape",
-        price: 850,
-        duration: "4 Hours",
-        rating: 4.9,
-        reviews: 120
-    },
-    {
-        id: 2,
-        name: "Durban Ocean Adventure",
-        category: "Beaches & Water",
-        location: "Durban, KwaZulu-Natal",
-        price: 650,
-        duration: "2 Hours",
-        rating: 4.7,
-        reviews: 86
-    },
-    {
-        id: 3,
-        name: "Kruger Safari",
-        category: "Safari",
-        location: "Kruger National Park",
-        price: 1850,
-        duration: "Full Day",
-        rating: 4.8,
-        reviews: 215
-    },
-    {
-        id: 4,
-        name: "Garden Route Kayaking",
-        category: "Beaches & Water",
-        location: "Garden Route, Western Cape",
-        price: 750,
-        duration: "3 Hours",
-        rating: 4.8,
-        reviews: 92
-    },
-    {
-        id: 5,
-        name: "Soweto Heritage Tour",
-        category: "Culture & Heritage",
-        location: "Soweto, Gauteng",
-        price: 550,
-        duration: "3 Hours",
-        rating: 4.7,
-        reviews: 71
-    },
-    {
-        id: 6,
-        name: "Cape Winelands Experience",
-        category: "Food & Wine",
-        location: "Stellenbosch, Western Cape",
-        price: 1200,
-        duration: "Full Day",
-        rating: 4.9,
-        reviews: 104
-    },
-    {
-        id: 7,
-        name: "Johannesburg City Experience",
-        category: "City Experiences",
-        location: "Johannesburg, Gauteng",
-        price: 700,
-        duration: "4 Hours",
-        rating: 4.6,
-        reviews: 58
-    },
-    {
-        id: 8,
-        name: "Hluhluwe Wildlife Safari",
-        category: "Safari",
-        location: "KwaZulu-Natal",
-        price: 1600,
-        duration: "Full Day",
-        rating: 4.8,
-        reviews: 89
-    }
-];
-
-const defaultHotels = [
-    {
-        id: 1,
-        name: "The Table Bay Hotel",
-        location: "Cape Town",
-        distance: "2.1 km from activity",
-        rating: 4.8,
-        price: 2800
-    },
-    {
-        id: 2,
-        name: "Radisson Blu Hotel",
-        location: "Durban",
-        distance: "1.5 km from activity",
-        rating: 4.6,
-        price: 1950
-    },
-    {
-        id: 3,
-        name: "Protea Hotel Kruger Gate",
-        location: "Kruger",
-        distance: "3.2 km from activity",
-        rating: 4.7,
-        price: 2350
-    },
-    {
-        id: 4,
-        name: "The Wilderness Hotel",
-        location: "Garden Route",
-        distance: "1.8 km from activity",
-        rating: 4.6,
-        price: 2100
-    }
-];
-
-const categories = [
-    {name:"Safari", icon:"🦁"},
-    {name:"Hiking & Adventure", icon:"🥾"},
-    {name:"Beaches & Water", icon:"🌊"},
-    {name:"Culture & Heritage", icon:"🎨"},
-    {name:"Food & Wine", icon:"🍷"},
-    {name:"City Experiences", icon:"🏙️"}
-];
-
-
-/* ---------- Browser storage ---------- */
-
-let activities = loadData("wanderxploreActivities", defaultActivities);
-let hotels = loadData("wanderxploreHotels", defaultHotels);
-let selectedActivity = null;
-
-function loadData(key, fallback){
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
-}
-
-function saveData(){
-    localStorage.setItem("wanderxploreActivities", JSON.stringify(activities));
-    localStorage.setItem("wanderxploreHotels", JSON.stringify(hotels));
-}
-
-
-/* ---------- Image helpers ---------- */
-
-function imageFor(item){
-    return item.image || "";
-}
-
-function setHeroImage(dataURL){
-    if(!dataURL) return;
-    localStorage.setItem("wanderxploreHero", dataURL);
-    applyHeroImage();
-}
-
-function applyHeroImage(){
-    const hero = document.querySelector(".hero");
-    const saved = localStorage.getItem("wanderxploreHero");
-
-    if(saved){
-        hero.classList.add("has-image");
-        hero.style.backgroundImage =
-            "linear-gradient(90deg,rgba(0,35,35,.62),rgba(0,35,35,.20)),url('" + saved + "')";
-    }
-}
-
-function removeHeroImage(){
-    localStorage.removeItem("wanderxploreHero");
-    const hero = document.querySelector(".hero");
-    hero.classList.remove("has-image");
-    hero.style.backgroundImage = "";
-    showToast("Hero image removed.");
-}
-
-
-/* ---------- Category cards ---------- */
-
-function renderCategories(){
-    const grid = document.getElementById("categoryGrid");
-
-    grid.innerHTML = categories.map(category => `
-        <button class="category-card"
-                onclick="filterCategory('${escapeAttribute(category.name)}')">
-
-            <div class="category-image"
-                 style="display:grid;place-items:center;font-size:50px">
-                ${category.icon}
-            </div>
-
-            <div class="category-overlay">
-                <span class="category-title">${category.name}</span>
-            </div>
+        <button
+            type="button"
+            class="close"
+            id="close-trip-modal"
+        >
+            ×
         </button>
-    `).join("");
-}
 
 
-/* ---------- Activities ---------- */
+        <h2>
+            My Trip
+        </h2>
 
-function renderActivities(list = activities){
-    const grid = document.getElementById("activityGrid");
 
-    if(!list.length){
-        grid.innerHTML = `
-            <div style="grid-column:1/-1;background:#fff;padding:30px;border-radius:12px">
-                <h3>No activities found</h3>
-                <p class="muted" style="margin-top:5px">
-                    Try another category, location or search term.
-                </p>
+        <p class="muted">
+            Review your selected activities before booking.
+        </p>
+
+
+        <div
+            id="trip-items"
+            class="trip-items"
+        ></div>
+
+
+        <div
+            id="trip-empty"
+            class="trip-empty"
+        >
+
+            <p>
+                Your trip is empty.
+            </p>
+
+            <p class="muted">
+                Add activities to start planning your adventure.
+            </p>
+
+        </div>
+
+
+        <div
+            id="trip-summary"
+            class="trip-summary"
+        >
+
+            <div class="trip-summary-row">
+
+                <span>
+                    People
+                </span>
+
+                <strong id="trip-people">
+                    0
+                </strong>
+
             </div>
-        `;
-        return;
-    }
 
-    grid.innerHTML = list.map(activity => `
-        <article class="activity-card">
 
-            <div class="card-image"
-                 style="${activity.image ? "background-image:url('" + activity.image + "');background-size:cover;background-position:center" : "display:grid;place-items:center;color:white;font-size:42px"}">
-                ${activity.image ? "" : "📍"}
+            <div class="trip-summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="trip-subtotal">
+                    R0.00
+                </strong>
+
             </div>
 
-            <div class="activity-body">
 
-                <h3>${escapeHTML(activity.name)}</h3>
+            <div class="trip-summary-row discount-row">
 
-                <p class="location">
-                    📍 ${escapeHTML(activity.location)}
-                </p>
+                <span>
+                    Promo discount
+                </span>
 
-                <p class="rating">
-                    ★ ${activity.rating} (${activity.reviews || 0} reviews)
-                </p>
+                <strong id="trip-promo-discount">
+                    -R0.00
+                </strong>
 
-                <p class="muted">
-                    ⏱ ${escapeHTML(activity.duration)}
-                </p>
+            </div>
 
-                <div class="card-bottom">
-                    <span class="price">R${Number(activity.price).toLocaleString()}</span>
 
-                    <button class="small-btn"
-                            onclick="openBooking(${activity.id})">
-                        Book now
+            <div class="trip-summary-row discount-row">
+
+                <span>
+                    Group discount
+                </span>
+
+                <strong id="trip-group-discount">
+                    -R0.00
+                </strong>
+
+            </div>
+
+
+            <div class="promo-section">
+
+                <label for="promo-code">
+                    Promotion code
+                </label>
+
+
+                <div class="promo-input-row">
+
+                    <input
+                        type="text"
+                        id="promo-code"
+                        placeholder="Enter promo code"
+                    >
+
+
+                    <button
+                        type="button"
+                        id="apply-promo"
+                        class="small-btn"
+                    >
+                        Apply
                     </button>
+
                 </div>
-            </div>
-        </article>
-    `).join("");
-}
-
-function showAllActivities(){
-    document.getElementById("activityHeading").textContent = "Available Activities";
-    renderActivities(activities);
-    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
-}
-
-function filterCategory(category){
-    document.getElementById("activityHeading").textContent = category;
-
-    const filtered = activities.filter(
-        activity => activity.category === category
-    );
-
-    renderActivities(filtered);
-
-    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
-}
-
-function searchActivities(){
-    const location = document.getElementById("where").value.trim().toLowerCase();
-    const category = document.getElementById("searchCategory").value;
-
-    const results = activities.filter(activity => {
-        const locationMatch =
-            !location ||
-            activity.location.toLowerCase().includes(location) ||
-            activity.name.toLowerCase().includes(location);
-
-        const categoryMatch =
-            category === "all" ||
-            activity.category === category;
-
-        return locationMatch && categoryMatch;
-    });
-
-    document.getElementById("activityHeading").textContent =
-        results.length ? "Search Results" : "No Results";
-
-    renderActivities(results);
-
-    document.getElementById("activities").scrollIntoView({behavior:"smooth"});
-}
 
 
-/* ---------- Hotels ---------- */
-
-function renderHotels(){
-    const grid = document.getElementById("hotelGrid");
-
-    grid.innerHTML = hotels.map(hotel => `
-        <article class="hotel-card">
-
-            <div class="card-image"
-                 style="${hotel.image ? "background-image:url('" + hotel.image + "');background-size:cover;background-position:center" : "display:grid;place-items:center;color:white;font-size:42px"}">
-                ${hotel.image ? "" : "🏨"}
-            </div>
-
-            <div class="hotel-body">
-                <h3>${escapeHTML(hotel.name)}</h3>
-                <p class="location">📍 ${escapeHTML(hotel.location)}</p>
-                <p class="hotel-distance">${escapeHTML(hotel.distance)}</p>
-                <p class="rating">★ ${hotel.rating}</p>
-                <p class="hotel-price">
-                    From R${Number(hotel.price).toLocaleString()} / night
+                <p
+                    id="promo-message"
+                    class="promo-message"
+                >
                 </p>
-            </div>
-        </article>
-    `).join("");
-}
 
-
-/* ---------- Booking ---------- */
-
-function openBooking(activityId){
-    selectedActivity = activities.find(a => a.id === activityId);
-
-    if(!selectedActivity) return;
-
-    document.getElementById("summaryName").textContent = selectedActivity.name;
-    document.getElementById("summaryLocation").textContent =
-        "📍 " + selectedActivity.location;
-
-    document.getElementById("summaryPrice").textContent =
-        "R" + Number(selectedActivity.price).toLocaleString();
-
-    const image = document.getElementById("summaryImage");
-
-    if(selectedActivity.image){
-        image.src = selectedActivity.image;
-        image.style.display = "block";
-    }else{
-        image.removeAttribute("src");
-        image.style.display = "none";
-    }
-
-    document.getElementById("bookingModal").classList.add("show");
-}
-
-function closeBooking(){
-    document.getElementById("bookingModal").classList.remove("show");
-}
-
-document.getElementById("bookingGuests").addEventListener("change", function(){
-    document.getElementById("summaryGuest").textContent = this.value;
-});
-
-document.getElementById("bookingDate").addEventListener("change", function(){
-    document.getElementById("summaryDate").textContent =
-        this.value || "Select date";
-});
-
-document.getElementById("bookingForm").addEventListener("submit", function(event){
-    event.preventDefault();
-
-    if(!selectedActivity) return;
-
-    const bookingReference =
-        "WX-" + Math.floor(1000 + Math.random() * 9000);
-
-    const booking = {
-        reference: bookingReference,
-        customer:{
-            firstName:document.getElementById("firstName").value,
-            lastName:document.getElementById("lastName").value,
-            email:document.getElementById("email").value,
-            phone:document.getElementById("phone").value
-        },
-        activity:{
-            id:selectedActivity.id,
-            name:selectedActivity.name,
-            price:selectedActivity.price
-        },
-        date:document.getElementById("bookingDate").value,
-        guests:document.getElementById("bookingGuests").value,
-        specialRequests:document.getElementById("specialRequests").value,
-        createdAt:new Date().toISOString()
-    };
-
-    const existingBookings =
-        JSON.parse(localStorage.getItem("wanderxploreBookings") || "[]");
-
-    existingBookings.push(booking);
-
-    localStorage.setItem(
-        "wanderxploreBookings",
-        JSON.stringify(existingBookings)
-    );
-
-    document.getElementById("bookingReference").textContent =
-        bookingReference;
-
-    document.getElementById("bookingModal").classList.remove("show");
-    document.getElementById("confirmationModal").classList.add("show");
-
-    this.reset();
-    document.getElementById("summaryGuest").textContent = "2";
-    document.getElementById("summaryDate").textContent = "Select date";
-});
-
-function closeConfirmation(){
-    document.getElementById("confirmationModal").classList.remove("show");
-}
-
-
-/* ---------- Admin ---------- */
-
-function openAdmin(){
-    renderAdminLists();
-    document.getElementById("adminModal").classList.add("show");
-}
-
-function closeAdmin(){
-    document.getElementById("adminModal").classList.remove("show");
-}
-
-function switchAdminTab(id, button){
-    document.querySelectorAll(".admin-section")
-        .forEach(section => section.classList.remove("active"));
-
-    document.querySelectorAll(".admin-tabs button")
-        .forEach(btn => btn.classList.remove("active"));
-
-    document.getElementById(id).classList.add("active");
-    button.classList.add("active");
-}
-
-document.getElementById("activityAdminForm").addEventListener("submit", function(event){
-    event.preventDefault();
-
-    const file =
-        document.getElementById("adminActivityImage").files[0];
-
-    readImage(file).then(image => {
-
-        const newActivity = {
-            id:Date.now(),
-            name:document.getElementById("adminActivityName").value,
-            category:document.getElementById("adminActivityCategory").value,
-            location:document.getElementById("adminActivityLocation").value,
-            price:Number(document.getElementById("adminActivityPrice").value),
-            duration:document.getElementById("adminActivityDuration").value,
-            rating:5,
-            reviews:0,
-            image:image
-        };
-
-        activities.push(newActivity);
-        saveData();
-
-        renderActivities();
-        renderAdminLists();
-
-        this.reset();
-
-        showToast("Activity added successfully.");
-    });
-});
-
-document.getElementById("hotelAdminForm").addEventListener("submit", function(event){
-    event.preventDefault();
-
-    const file =
-        document.getElementById("adminHotelImage").files[0];
-
-    readImage(file).then(image => {
-
-        const newHotel = {
-            id:Date.now(),
-            name:document.getElementById("adminHotelName").value,
-            location:document.getElementById("adminHotelLocation").value,
-            distance:document.getElementById("adminHotelDistance").value,
-            rating:Number(document.getElementById("adminHotelRating").value),
-            price:Number(document.getElementById("adminHotelPrice").value),
-            image:image
-        };
-
-        hotels.push(newHotel);
-        saveData();
-
-        renderHotels();
-        renderAdminLists();
-
-        this.reset();
-
-        showToast("Hotel added successfully.");
-    });
-});
-
-document.getElementById("heroImageInput").addEventListener("change", function(){
-    const file = this.files[0];
-
-    if(!file) return;
-
-    readImage(file).then(image => {
-        setHeroImage(image);
-        showToast("Hero image updated.");
-    });
-});
-
-
-function renderAdminLists(){
-
-    const activityList =
-        document.getElementById("adminActivityList");
-
-    activityList.innerHTML = activities.map(activity => `
-        <div class="admin-row">
-
-            <div style="display:flex;align-items:center;gap:10px">
-                ${activity.image
-                    ? `<img src="${activity.image}" alt="">`
-                    : `<div style="width:65px;height:45px;border-radius:6px;background:#dcebe8;display:grid;place-items:center">📍</div>`
-                }
-
-                <div>
-                    <strong>${escapeHTML(activity.name)}</strong>
-                    <div class="muted">${escapeHTML(activity.category)}</div>
-                </div>
             </div>
 
-            <button class="danger"
-                    onclick="deleteActivity(${activity.id})">
-                Delete
+
+            <div class="trip-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="trip-total">
+                    R0.00
+                </strong>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="make-booking"
+                class="confirm-btn"
+            >
+                Make Booking
             </button>
+
         </div>
-    `).join("");
+
+    </div>
+
+</div>
 
 
-    const hotelList =
-        document.getElementById("adminHotelList");
 
-    hotelList.innerHTML = hotels.map(hotel => `
-        <div class="admin-row">
+<!-- =========================================================
+     LOGIN MODAL
+========================================================= -->
 
-            <div style="display:flex;align-items:center;gap:10px">
-                ${hotel.image
-                    ? `<img src="${hotel.image}" alt="">`
-                    : `<div style="width:65px;height:45px;border-radius:6px;background:#dcebe8;display:grid;place-items:center">🏨</div>`
-                }
+<div
+    class="modal"
+    id="login-modal"
+>
 
-                <div>
-                    <strong>${escapeHTML(hotel.name)}</strong>
-                    <div class="muted">${escapeHTML(hotel.location)}</div>
-                </div>
+    <div class="login-box">
+
+        <button
+            type="button"
+            class="close"
+            id="close-login-modal"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Welcome back
+        </h2>
+
+
+        <p class="muted login-description">
+
+            Login to continue with your booking.
+
+        </p>
+
+
+        <form id="login-form">
+
+            <div class="form-group">
+
+                <label for="login-email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    required
+                    placeholder="you@example.com"
+                >
+
             </div>
 
-            <button class="danger"
-                    onclick="deleteHotel(${hotel.id})">
-                Delete
+
+            <div class="form-group">
+
+                <label for="login-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    required
+                    placeholder="Your password"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="confirm-btn"
+            >
+                Login
             </button>
-        </div>
-    `).join("");
-}
-
-function deleteActivity(id){
-    activities = activities.filter(activity => activity.id !== id);
-    saveData();
-    renderActivities();
-    renderAdminLists();
-    showToast("Activity removed.");
-}
-
-function deleteHotel(id){
-    hotels = hotels.filter(hotel => hotel.id !== id);
-    saveData();
-    renderHotels();
-    renderAdminLists();
-    showToast("Hotel removed.");
-}
 
 
-/* ---------- Local image reader ---------- */
+            <p
+                id="login-message"
+                class="login-message"
+            >
+            </p>
 
-function readImage(file){
+        </form>
 
-    if(!file){
-        return Promise.resolve("");
-    }
+    </div>
 
-    return new Promise((resolve,reject) => {
-
-        const reader = new FileReader();
-
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-
-        reader.readAsDataURL(file);
-    });
-}
+</div>
 
 
-/* ---------- Small security/helper functions ---------- */
 
-function escapeHTML(value){
-    return String(value)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-}
+<!-- =========================================================
+     TOAST
+========================================================= -->
 
-function escapeAttribute(value){
-    return String(value).replaceAll("'","\\'");
-}
+<div
+    class="toast"
+    id="toast"
+>
+</div>
 
 
-/* ---------- Toast ---------- */
 
-let toastTimer;
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
 
-function showToast(message){
-    const toast = document.getElementById("toast");
+<script src="home.js"></script>
 
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    },3000);
-}
-
-
-/* ---------- Close modal when clicking outside ---------- */
-
-document.querySelectorAll(".modal").forEach(modal => {
-
-    modal.addEventListener("click", function(event){
-
-        if(event.target === modal){
-            modal.classList.remove("show");
-        }
-
-    });
-
-});
-
-
-/* ---------- Initial page load ---------- */
-
-renderCategories();
-renderActivities();
-renderHotels();
-renderAdminLists();
-applyHeroImage();
-
-</script>
 
 </body>
+
 </html>

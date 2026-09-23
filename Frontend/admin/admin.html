@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>WanderXploreTour | Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            WanderXploreTour
+        </div>
+
+        <p class="sidebar-label">
+            ADMIN PANEL
+        </p>
+
+        <nav class="admin-nav">
+
+            <button
+                type="button"
+                class="nav-item active"
+                data-page="dashboard"
+            >
+                Dashboard
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="activities"
+            >
+                Activities
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="locations"
+            >
+                Locations
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="hotels"
+            >
+                Hotels
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="promotions"
+            >
+                Promotions
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="users"
+            >
+                Users
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="bookings"
+            >
+                Bookings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../home.html">
+                Back to Website
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="admin-main">
+
+        <!-- =========================
+             DASHBOARD
+        ========================== -->
+
+        <section
+            id="dashboard-page"
+            class="admin-page active"
+        >
+
+            <div class="page-header">
+
+                <div>
+                    <p class="eyebrow">
+                        ADMINISTRATION
+                    </p>
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+                    <p>
+                        Manage your WanderXploreTour content.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        Activities
+                    </span>
+
+                    <strong id="activity-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Locations
+                    </span>
+
+                    <strong id="location-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Promotions
+                    </span>
+
+                    <strong id="promotion-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Hotels
+                    </span>
+
+                    <strong id="hotel-count">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Recent Activities
+                        </h2>
+
+                        <p>
+                            Recently added activities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div id="recent-activities">
+
+                    <p>
+                        Loading activities...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ACTIVITIES
+        ========================== -->
+
+        <section
+            id="activities-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CONTENT
+                    </p>
+
+                    <h1>
+                        Activities
+                    </h1>
+
+                    <p>
+                        Add, edit or delete tourism activities.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="add-activity-button"
+                >
+                    + Add Activity
+                </button>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="activities-list">
+
+                    <p>
+                        Loading activities...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LOCATIONS
+        ========================== -->
+
+        <section
+            id="locations-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        DESTINATIONS
+                    </p>
+
+                    <h1>
+                        Locations
+                    </h1>
+
+                    <p>
+                        Manage locations used by activities.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="add-location-button"
+                >
+                    + Add Location
+                </button>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="locations-list">
+
+                    <p>
+                        Loading locations...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             HOTELS
+        ========================== -->
+
+        <section
+            id="hotels-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ACCOMMODATION
+                    </p>
+
+                    <h1>
+                        Hotels
+                    </h1>
+
+                    <p>
+                        Manage hotels and accommodation details.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="add-hotel-button"
+                >
+                    + Add Hotel
+                </button>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="hotels-list">
+
+                    <p>
+                        Hotel management will load here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PROMOTIONS
+        ========================== -->
+
+        <section
+            id="promotions-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        DISCOUNTS
+                    </p>
+
+                    <h1>
+                        Promotions
+                    </h1>
+
+                    <p>
+                        Create and manage promotional discount codes.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="add-promotion-button"
+                >
+                    + Add Promotion
+                </button>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="promotions-list">
+
+                    <p>
+                        Loading promotions...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             USERS
+        ========================== -->
+
+        <section
+            id="users-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CUSTOMERS
+                    </p>
+
+                    <h1>
+                        Users
+                    </h1>
+
+                    <p>
+                        View registered WanderXploreTour users.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="users-list">
+
+                    <p>
+                        User management coming next.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             BOOKINGS
+        ========================== -->
+
+        <section
+            id="bookings-page"
+            class="admin-page"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        RESERVATIONS
+                    </p>
+
+                    <h1>
+                        Bookings
+                    </h1>
+
+                    <p>
+                        View and manage customer bookings.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <div id="bookings-list">
+
+                    <p>
+                        Booking management coming next.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         ACTIVITY MODAL
+    ========================== -->
+
+    <div
+        class="modal"
+        id="activity-modal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-activity-modal"
+            >
+                &times;
+            </button>
+
+            <p class="eyebrow" id="activity-modal-eyebrow">
+                ADD ACTIVITY
+            </p>
+
+            <h2 id="activity-modal-title">
+                Add Activity
+            </h2>
+
+            <form id="activity-form">
+
+                <input
+                    type="hidden"
+                    id="activity-id"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="activity-name">
+                        Activity Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="activity-name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="activity-description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="activity-description"
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="activity-price">
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="activity-price"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="activity-duration">
+                            Duration (minutes)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="activity-duration"
+                            min="1"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="activity-capacity">
+                            Capacity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="activity-capacity"
+                            min="1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="activity-image">
+                            Image URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="activity-image"
+                            placeholder="images/activity.jpg"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category-id">
+                            Category
+                        </label>
+
+                        <select
+                            id="category-id"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="location-id">
+                            Location
+                        </label>
+
+                        <select
+                            id="location-id"
+                            required
+                        >
+
+                            <option value="">
+                                Select location
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancel-activity-button"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="activity-submit-button"
+                    >
+                        Add Activity
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         LOCATION MODAL
+    ========================== -->
+
+    <div
+        class="modal"
+        id="location-modal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-location-modal"
+            >
+                &times;
+            </button>
+
+            <p class="eyebrow">
+                LOCATION
+            </p>
+
+            <h2 id="location-modal-title">
+                Add Location
+            </h2>
+
+            <form id="location-form">
+
+                <input
+                    type="hidden"
+                    id="location-id"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="location-name">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location-name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location-address">
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location-address"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="location-city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location-city"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="location-province">
+                            Province
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location-province"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="location-country">
+                            Country
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location-country"
+                            value="South Africa"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="location-latitude">
+                            Latitude
+                        </label>
+
+                        <input
+                            type="number"
+                            id="location-latitude"
+                            step="any"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location-longitude">
+                        Longitude
+                    </label>
+
+                    <input
+                        type="number"
+                        id="location-longitude"
+                        step="any"
+                    >
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancel-location-button"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Location
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PROMOTION MODAL
+    ========================== -->
+
+    <div
+        class="modal"
+        id="promotion-modal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-promotion-modal"
+            >
+                &times;
+            </button>
+
+            <p class="eyebrow">
+                PROMOTION
+            </p>
+
+            <h2 id="promotion-modal-title">
+                Add Promotion
+            </h2>
+
+            
+<form id="promotion-form">
+
+    <input
+        type="hidden"
+        id="promotion-id"
+    >
+
+    <div class="form-group">
+
+        <label for="promotion-code">
+            Promo Code
+        </label>
+
+        <input
+            type="text"
+            id="promotion-code"
+            placeholder="WANDER7"
+            required
+        >
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="promotion-discount">
+            Discount Percentage
+        </label>
+
+        <input
+            type="number"
+            id="promotion-discount"
+            min="0.01"
+            max="100"
+            step="0.01"
+            required
+        >
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="promotion-expiry">
+            Expiry Date
+        </label>
+
+        <input
+            type="datetime-local"
+            id="promotion-expiry"
+        >
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="promotion-active">
+            Status
+        </label>
+
+        <select id="promotion-active">
+
+            <option value="true">
+                Active
+            </option>
+
+            <option value="false">
+                Inactive
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="modal-actions">
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="cancel-promotion-button"
+        >
+            Cancel
+        </button>
+
+        <button
+            type="submit"
+            class="primary-button"
+        >
+            Save Promotion
+        </button>
+
+    </div>
+
+</form>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HOTEL MODAL
+    ========================== -->
+
+    <div
+        class="modal"
+        id="hotel-modal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-hotel-modal"
+            >
+                &times;
+            </button>
+
+            <p class="eyebrow">
+                ACCOMMODATION
+            </p>
+
+            <h2 id="hotel-modal-title">
+                Add Hotel
+            </h2>
+
+            <form id="hotel-form">
+
+                <input
+                    type="hidden"
+                    id="hotel-id"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="hotel-name">
+                        Hotel Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="hotel-name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="hotel-description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="hotel-description"
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="hotel-price">
+                            Price Per Night
+                        </label>
+
+                        <input
+                            type="number"
+                            id="hotel-price"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hotel-rating">
+                            Rating
+                        </label>
+
+                        <input
+                            type="number"
+                            id="hotel-rating"
+                            min="0"
+                            max="5"
+                            step="0.1"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="hotel-image">
+                        Image URL
+                    </label>
+
+                    <input
+                        type="text"
+                        id="hotel-image"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="hotel-location-id">
+                        Location
+                    </label>
+
+                    <select
+                        id="hotel-location-id"
+                    >
+
+                        <option value="">
+                            Select location
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancel-hotel-button"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Hotel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        id="admin-toast"
+        class="toast"
+    ></div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
+

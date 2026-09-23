@@ -95,7 +95,8 @@ app.get("/api/activities", async (req, res) => {
                 durationminutes,
                 capacity,
                 categoryid,
-                locationid
+                locationid,
+                image
             FROM activity
             ORDER BY activityid
         `);
@@ -109,6 +110,805 @@ app.get("/api/activities", async (req, res) => {
 
         res.status(500).json({
             error: "Failed to fetch activities"
+        });
+
+    }
+
+});
+
+
+/* =========================
+   CATEGORIES
+========================= */
+
+app.get("/api/categories", async (req, res) => {
+
+    try {
+
+        const result = await pool.query(`
+            SELECT
+                categoryid,
+                name,
+                description
+            FROM category
+            ORDER BY categoryid
+        `);
+
+        res.json(result.rows);
+
+    } catch (error) {
+
+        console.error("Error fetching categories:");
+        console.error(error);
+
+        res.status(500).json({
+            error: "Failed to fetch categories"
+        });
+
+    }
+
+});
+
+
+/* =========================
+   LOCATIONS
+========================= */
+
+app.get("/api/locations", async (req, res) => {
+
+    try {
+
+        const result = await pool.query(`
+            SELECT
+                locationid,
+                name,
+                address,
+                city,
+                province,
+                country,
+                latitude,
+                longitude
+            FROM location
+            ORDER BY locationid
+        `);
+
+        res.json(result.rows);
+
+    } catch (error) {
+
+        console.error("Error fetching locations:");
+        console.error(error);
+
+        res.status(500).json({
+            error: "Failed to fetch locations"
+        });
+
+    }
+
+});
+
+
+// ========================================================
+// PHASE 1 — PROMOTION MANAGEMENT
+// ========================================================
+
+
+// --------------------------------------------------------
+// GET ALL PROMOTIONS
+// --------------------------------------------------------
+
+app.get("/api/promotions", async (req, res) => {
+
+    try {
+
+        const result = await pool.query(
+            `
+            SELECT
+                promotionid,
+                code,
+                discountpercentage,
+                active,
+                expirydate
+            FROM promotion
+            ORDER BY promotionid DESC
+            `
+        );
+
+
+        res.json(result.rows);
+
+    } catch (error) {
+
+        console.error("Error fetching promotions:");
+        console.error(error);
+
+        res.status(500).json({
+            error: "Failed to fetch promotions."
+        });
+
+    }
+
+});
+
+
+// --------------------------------------------------------
+// VALIDATE PROMOTION
+// --------------------------------------------------------
+
+app.post("/api/promotions/validate", async (req, res) => {
+
+    const code =
+        req.body.code
+            ?.trim()
+            .toUpperCase();
+
+
+    if (!code) {
+
+        return res.status(400).json({
+            valid: false,
+            error: "Promotion code is required."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            SELECT
+                promotionid,
+                code,
+                discountpercentage,
+                active,
+                expirydate
+            FROM promotion
+            WHERE UPPER(code) = $1
+              AND active = TRUE
+              AND (
+                    expirydate IS NULL
+                    OR expirydate >= CURRENT_TIMESTAMP
+                  )
+            `,
+            [code]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.json({
+                valid: false,
+                error:
+                    "Invalid, inactive or expired promotion code."
+            });
+
+        }
+
+
+        res.json({
+            valid: true,
+            promotion: result.rows[0]
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Error validating promotion:"
+        );
+
+        console.error(error);
+
+        res.status(500).json({
+            valid: false,
+            error: "Failed to validate promotion."
+        });
+
+    }
+
+});
+
+
+// --------------------------------------------------------
+// CREATE PROMOTION
+// --------------------------------------------------------
+
+app.post("/api/promotions", async (req, res) => {
+
+    const {
+        code,
+        discountpercentage,
+        active,
+        expirydate
+    } = req.body;
+
+
+    if (
+        !code ||
+        discountpercentage === undefined ||
+        discountpercentage === ""
+    ) {
+
+        return res.status(400).json({
+            error:
+                "Promotion code and discount percentage are required."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            INSERT INTO promotion
+            (
+                code,
+                discountpercentage,
+                active,
+                expirydate
+            )
+            VALUES
+            (
+                $1,
+                $2,
+                $3,
+                $4
+            )
+            RETURNING
+                promotionid,
+                code,
+                discountpercentage,
+                active,
+                expirydate
+            `,
+            [
+                code.trim().toUpperCase(),
+                discountpercentage,
+                active ?? true,
+                expirydate || null
+            ]
+        );
+
+
+        res.status(201).json({
+            message:
+                "Promotion created successfully.",
+
+            promotion:
+                result.rows[0]
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Error creating promotion:"
+        );
+
+        console.error(error);
+
+
+        if (error.code === "23505") {
+
+            return res.status(409).json({
+                error:
+                    "A promotion with this code already exists."
+            });
+
+        }
+
+
+        res.status(500).json({
+            error:
+                "Failed to create promotion."
+        });
+
+    }
+
+});
+
+
+// --------------------------------------------------------
+// UPDATE PROMOTION
+// --------------------------------------------------------
+
+app.put("/api/promotions/:id", async (req, res) => {
+
+    const promotionId =
+        Number(req.params.id);
+
+
+    const {
+        code,
+        discountpercentage,
+        active,
+        expirydate
+    } = req.body;
+
+
+    if (!promotionId) {
+
+        return res.status(400).json({
+            error: "Invalid promotion ID."
+        });
+
+    }
+
+
+    if (
+        !code ||
+        discountpercentage === undefined ||
+        discountpercentage === ""
+    ) {
+
+        return res.status(400).json({
+            error:
+                "Promotion code and discount percentage are required."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            UPDATE promotion
+            SET
+                code = $1,
+                discountpercentage = $2,
+                active = $3,
+                expirydate = $4
+            WHERE promotionid = $5
+            RETURNING
+                promotionid,
+                code,
+                discountpercentage,
+                active,
+                expirydate
+            `,
+            [
+                code.trim().toUpperCase(),
+                discountpercentage,
+                active ?? true,
+                expirydate || null,
+                promotionId
+            ]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Promotion not found."
+            });
+
+        }
+
+
+        res.json({
+            message:
+                "Promotion updated successfully.",
+
+            promotion:
+                result.rows[0]
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Error updating promotion:"
+        );
+
+        console.error(error);
+
+
+        if (error.code === "23505") {
+
+            return res.status(409).json({
+                error:
+                    "A promotion with this code already exists."
+            });
+
+        }
+
+
+        res.status(500).json({
+            error:
+                "Failed to update promotion."
+        });
+
+    }
+
+});
+
+
+// --------------------------------------------------------
+// DELETE PROMOTION
+// --------------------------------------------------------
+
+app.delete("/api/promotions/:id", async (req, res) => {
+
+    const promotionId =
+        Number(req.params.id);
+
+
+    if (!promotionId) {
+
+        return res.status(400).json({
+            error: "Invalid promotion ID."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            DELETE FROM promotion
+            WHERE promotionid = $1
+            RETURNING
+                promotionid,
+                code
+            `,
+            [promotionId]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Promotion not found."
+            });
+
+        }
+
+
+        res.json({
+            message:
+                "Promotion deleted successfully.",
+
+            promotion:
+                result.rows[0]
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Error deleting promotion:"
+        );
+
+        console.error(error);
+
+
+        res.status(500).json({
+            error:
+                "Failed to delete promotion."
+        });
+
+    }
+
+});
+
+
+
+app.post("/api/activities", async (req, res) => {
+
+    const {
+        name,
+        description,
+        price,
+        durationminutes,
+        capacity,
+        categoryid,
+        locationid,
+        image
+    } = req.body;
+
+    if (
+        !name ||
+        price === undefined ||
+        price === "" ||
+        !categoryid ||
+        !locationid
+    ) {
+        return res.status(400).json({
+            error: "Name, price, category and location are required."
+        });
+    }
+
+    try {
+
+        const result = await pool.query(
+            `
+            INSERT INTO activity
+            (
+                name,
+                description,
+                price,
+                durationminutes,
+                capacity,
+                categoryid,
+                locationid,
+                image
+            )
+            VALUES
+            (
+                $1,
+                $2,
+                $3,
+                $4,
+                $5,
+                $6,
+                $7,
+                $8
+            )
+            RETURNING
+                activityid,
+                name,
+                description,
+                price,
+                durationminutes,
+                capacity,
+                categoryid,
+                locationid,
+                image
+            `,
+            [
+                name,
+                description || null,
+                price,
+                durationminutes || null,
+                capacity || null,
+                categoryid,
+                locationid,
+                image || null
+            ]
+        );
+
+        res.status(201).json({
+            message: "Activity created successfully",
+            activity: result.rows[0]
+        });
+
+    } catch (error) {
+
+        console.error("Error creating activity:");
+        console.error(error);
+
+        res.status(500).json({
+            error: "Failed to create activity"
+        });
+
+    }
+
+});
+
+// ==========================================
+// UPDATE ACTIVITY
+// ==========================================
+
+app.put("/api/activities/:id", async (req, res) => {
+
+    const activityId = Number(req.params.id);
+
+    const {
+        name,
+        description,
+        price,
+        durationminutes,
+        capacity,
+        categoryid,
+        locationid,
+        image
+    } = req.body;
+
+
+    // Validate ID
+    if (!Number.isInteger(activityId) || activityId <= 0) {
+
+        return res.status(400).json({
+            error: "Invalid activity ID."
+        });
+
+    }
+
+
+    // Validate required fields
+    if (
+        !name ||
+        price === undefined ||
+        price === "" ||
+        !categoryid ||
+        !locationid
+    ) {
+
+        return res.status(400).json({
+            error:
+                "Name, price, category and location are required."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            UPDATE activity
+
+            SET
+                name = $1,
+                description = $2,
+                price = $3,
+                durationminutes = $4,
+                capacity = $5,
+                categoryid = $6,
+                locationid = $7,
+                image = $8
+
+            WHERE activityid = $9
+
+            RETURNING
+                activityid,
+                name,
+                description,
+                price,
+                durationminutes,
+                capacity,
+                categoryid,
+                locationid,
+                image
+            `,
+            [
+                name.trim(),
+                description || null,
+                price,
+                durationminutes || null,
+                capacity || null,
+                categoryid,
+                locationid,
+                image || null,
+                activityId
+            ]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Activity not found."
+            });
+
+        }
+
+
+        res.json({
+
+            message:
+                "Activity updated successfully.",
+
+            activity:
+                result.rows[0]
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Error updating activity:"
+        );
+
+        console.error(error);
+
+
+        if (error.code === "23503") {
+
+            return res.status(400).json({
+                error:
+                    "The selected category or location does not exist."
+            });
+
+        }
+
+
+        res.status(500).json({
+            error:
+                "Failed to update activity."
+        });
+
+    }
+
+});
+
+
+// ==========================================
+// DELETE ACTIVITY
+// ==========================================
+
+app.delete("/api/activities/:id", async (req, res) => {
+
+    const activityId = Number(req.params.id);
+
+
+    // Validate ID
+    if (!Number.isInteger(activityId) || activityId <= 0) {
+
+        return res.status(400).json({
+            error: "Invalid activity ID."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            DELETE FROM activity
+
+            WHERE activityid = $1
+
+            RETURNING
+                activityid,
+                name
+            `,
+            [activityId]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Activity not found."
+            });
+
+        }
+
+
+        res.json({
+
+            message:
+                "Activity deleted successfully.",
+
+            activity:
+                result.rows[0]
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Error deleting activity:"
+        );
+
+        console.error(error);
+
+
+        // Foreign-key constraint
+        if (error.code === "23503") {
+
+            return res.status(409).json({
+
+                error:
+                    "This activity cannot be deleted because it is being used by existing bookings."
+
+            });
+
+        }
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to delete activity."
+
         });
 
     }
@@ -203,23 +1003,16 @@ app.post("/api/register", async (req, res) => {
 
 app.post("/api/login", async (req, res) => {
 
-    const {
-        email,
-        password
-    } = req.body;
+    const { email, password } = req.body;
 
-    // Check required fields
     if (!email || !password) {
-
         return res.status(400).json({
             error: "Email and password are required"
         });
-
     }
 
     try {
 
-        // Find customer using email
         const result = await pool.query(
             `
             SELECT
@@ -228,41 +1021,28 @@ app.post("/api/login", async (req, res) => {
                 lastname,
                 username,
                 email,
-                passwordhash
+                passwordhash,
+                role
             FROM customer
             WHERE email = $1
             `,
             [email]
         );
 
-        // Account doesn't exist
         if (result.rows.length === 0) {
-
             return res.status(401).json({
                 error: "Invalid email or password"
             });
-
         }
 
         const customer = result.rows[0];
 
-        // TEMPORARY password check
-        //
-        // Our current dummy database contains
-        // plain-text Demo123! passwords.
-        //
-        // We will replace this with bcrypt later.
-
         if (password !== customer.passwordhash) {
-
             return res.status(401).json({
                 error: "Invalid email or password"
             });
-
         }
 
-        // Never send password information
-        // back to the frontend.
         delete customer.passwordhash;
 
         res.json({
@@ -282,7 +1062,6 @@ app.post("/api/login", async (req, res) => {
     }
 
 });
-
 
 // ==========================================
 // SEND INVOICE EMAIL
@@ -636,6 +1415,877 @@ app.post("/api/send-invoice", async (req, res) => {
             error: "Failed to send invoice"
 
         });
+
+    }
+
+});
+
+
+
+// ========================================================
+// PHASE 1 — HOTEL MANAGEMENT
+// ========================================================
+
+// GET ALL HOTELS
+app.get("/api/hotels", async (req, res) => {
+
+    try {
+
+        const result = await pool.query(
+            `
+            SELECT
+                h.hotelid,
+                h.name,
+                h.description,
+                h.pricepernight,
+                h.rating,
+                h.image,
+                h.locationid,
+                l.name AS locationname
+            FROM hotel h
+            LEFT JOIN location l
+                ON h.locationid = l.locationid
+            ORDER BY h.hotelid DESC
+            `
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+
+        console.error("Error fetching hotels:");
+        console.error(error);
+
+        res.status(500).json({
+            error: "Failed to fetch hotels."
+        });
+
+    }
+
+});
+
+
+// CREATE HOTEL
+app.post("/api/hotels", async (req, res) => {
+
+    const {
+        name,
+        description,
+        pricepernight,
+        rating,
+        image,
+        locationid
+    } = req.body;
+
+
+    if (
+        !name ||
+        pricepernight === undefined ||
+        pricepernight === ""
+    ) {
+
+        return res.status(400).json({
+            error:
+                "Hotel name and price per night are required."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            INSERT INTO hotel
+            (
+                name,
+                description,
+                pricepernight,
+                rating,
+                image,
+                locationid
+            )
+            VALUES
+            (
+                $1,
+                $2,
+                $3,
+                $4,
+                $5,
+                $6
+            )
+            RETURNING
+                hotelid,
+                name,
+                description,
+                pricepernight,
+                rating,
+                image,
+                locationid
+            `,
+            [
+                name.trim(),
+                description || null,
+                pricepernight,
+                rating === ""
+                    || rating === undefined
+                    ? null
+                    : rating,
+                image || null,
+                locationid || null
+            ]
+        );
+
+
+        res.status(201).json({
+
+            message:
+                "Hotel created successfully.",
+
+            hotel:
+                result.rows[0]
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Error creating hotel:");
+        console.error(error);
+
+
+        if (error.code === "23503") {
+
+            return res.status(400).json({
+
+                error:
+                    "The selected location does not exist."
+
+            });
+
+        }
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to create hotel."
+
+        });
+
+    }
+
+});
+
+
+// UPDATE HOTEL
+app.put("/api/hotels/:id", async (req, res) => {
+
+    const hotelId =
+        Number(req.params.id);
+
+
+    const {
+        name,
+        description,
+        pricepernight,
+        rating,
+        image,
+        locationid
+    } = req.body;
+
+
+    if (!hotelId) {
+
+        return res.status(400).json({
+            error: "Invalid hotel ID."
+        });
+
+    }
+
+
+    if (
+        !name ||
+        pricepernight === undefined ||
+        pricepernight === ""
+    ) {
+
+        return res.status(400).json({
+
+            error:
+                "Hotel name and price per night are required."
+
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            UPDATE hotel
+
+            SET
+                name = $1,
+                description = $2,
+                pricepernight = $3,
+                rating = $4,
+                image = $5,
+                locationid = $6
+
+            WHERE hotelid = $7
+
+            RETURNING
+                hotelid,
+                name,
+                description,
+                pricepernight,
+                rating,
+                image,
+                locationid
+            `,
+            [
+                name.trim(),
+                description || null,
+                pricepernight,
+                rating === ""
+                    || rating === undefined
+                    ? null
+                    : rating,
+                image || null,
+                locationid || null,
+                hotelId
+            ]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Hotel not found."
+            });
+
+        }
+
+
+        res.json({
+
+            message:
+                "Hotel updated successfully.",
+
+            hotel:
+                result.rows[0]
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Error updating hotel:");
+        console.error(error);
+
+
+        if (error.code === "23503") {
+
+            return res.status(400).json({
+
+                error:
+                    "The selected location does not exist."
+
+            });
+
+        }
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to update hotel."
+
+        });
+
+    }
+
+});
+
+
+// DELETE HOTEL
+app.delete("/api/hotels/:id", async (req, res) => {
+
+    const hotelId =
+        Number(req.params.id);
+
+
+    if (!hotelId) {
+
+        return res.status(400).json({
+            error: "Invalid hotel ID."
+        });
+
+    }
+
+
+    try {
+
+        const result = await pool.query(
+            `
+            DELETE FROM hotel
+
+            WHERE hotelid = $1
+
+            RETURNING
+                hotelid,
+                name
+            `,
+            [hotelId]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error: "Hotel not found."
+            });
+
+        }
+
+
+        res.json({
+
+            message:
+                "Hotel deleted successfully.",
+
+            hotel:
+                result.rows[0]
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Error deleting hotel:");
+        console.error(error);
+
+
+        if (error.code === "23503") {
+
+            return res.status(409).json({
+
+                error:
+                    "This hotel cannot be deleted because it is being used elsewhere."
+
+            });
+
+        }
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to delete hotel."
+
+        });
+
+    }
+
+});
+
+
+// ========================================================
+// PHASE 2 — BOOKING ORDERS
+// ========================================================
+
+// --------------------------------------------------------
+// CREATE BOOKING ORDER
+// --------------------------------------------------------
+
+app.post("/api/booking-orders", async (req, res) => {
+
+    const {
+        customerid,
+        items
+    } = req.body;
+
+
+    // ==========================================
+    // BASIC VALIDATION
+    // ==========================================
+
+    if (
+        !customerid ||
+        !Array.isArray(items) ||
+        items.length === 0
+    ) {
+
+        return res.status(400).json({
+            error:
+                "Customer ID and at least one booking item are required."
+        });
+
+    }
+
+
+    const client = await pool.connect();
+
+
+    try {
+
+        // ==========================================
+        // START DATABASE TRANSACTION
+        // ==========================================
+
+        await client.query("BEGIN");
+
+
+        // ==========================================
+        // VERIFY CUSTOMER
+        // ==========================================
+
+        const customerResult = await client.query(
+            `
+            SELECT
+                customerid,
+                firstname,
+                lastname,
+                email
+            FROM customer
+            WHERE customerid = $1
+            `,
+            [customerid]
+        );
+
+
+        if (customerResult.rows.length === 0) {
+
+            await client.query("ROLLBACK");
+
+            return res.status(404).json({
+                error: "Customer not found."
+            });
+
+        }
+
+
+        const customer =
+            customerResult.rows[0];
+
+
+        // ==========================================
+        // CREATE EMPTY BOOKING ORDER
+        // ==========================================
+
+        const orderResult = await client.query(
+            `
+            INSERT INTO bookingorder
+            (
+                customerid,
+                totalamount,
+                status
+            )
+            VALUES
+            (
+                $1,
+                0,
+                'Pending'
+            )
+            RETURNING
+                orderid,
+                customerid,
+                orderdate,
+                totalamount,
+                status
+            `,
+            [customerid]
+        );
+
+
+        const order =
+            orderResult.rows[0];
+
+
+        let calculatedTotal = 0;
+
+        const createdBookings = [];
+
+
+        // ==========================================
+        // PROCESS EACH BOOKING ITEM
+        // ==========================================
+
+        for (const item of items) {
+
+            const sessionId =
+                Number(item.sessionid);
+
+            const numberOfPeople =
+                Number(item.numberofpeople);
+
+
+            // ------------------------------------------
+            // Validate item
+            // ------------------------------------------
+
+            if (
+                !Number.isInteger(sessionId) ||
+                sessionId <= 0 ||
+                !Number.isInteger(numberOfPeople) ||
+                numberOfPeople <= 0
+            ) {
+
+                throw new Error(
+                    "Invalid booking item."
+                );
+
+            }
+
+
+            // ==========================================
+            // GET SESSION + ACTIVITY PRICE
+            // ==========================================
+
+            const sessionResult =
+                await client.query(
+                    `
+                    SELECT
+                        s.sessionid,
+                        s.activityid,
+                        s.sessiondate,
+                        s.starttime,
+                        s.endtime,
+                        s.capacity,
+                        s.availablespaces,
+                        s.status,
+
+                        a.name AS activityname,
+                        a.price AS activityprice
+
+                    FROM activitysession s
+
+                    INNER JOIN activity a
+                        ON s.activityid = a.activityid
+
+                    WHERE s.sessionid = $1
+
+                    FOR UPDATE
+                    `,
+                    [sessionId]
+                );
+
+
+            if (sessionResult.rows.length === 0) {
+
+                throw new Error(
+                    `Session ${sessionId} not found.`
+                );
+
+            }
+
+
+            const session =
+                sessionResult.rows[0];
+
+
+            // ==========================================
+            // CHECK SESSION STATUS
+            // ==========================================
+
+            if (
+                session.status.toLowerCase() !==
+                "available"
+            ) {
+
+                throw new Error(
+                    `Session for ${session.activityname} is not available.`
+                );
+
+            }
+
+
+            // ==========================================
+            // CHECK AVAILABLE SPACES
+            // ==========================================
+
+            if (
+                numberOfPeople >
+                Number(session.availablespaces)
+            ) {
+
+                throw new Error(
+                    `Not enough spaces available for ${session.activityname}.`
+                );
+
+            }
+
+
+            // ==========================================
+            // CALCULATE BOOKING TOTAL
+            // ==========================================
+
+            const unitPrice =
+                Number(session.activityprice);
+
+            const bookingTotal =
+                unitPrice * numberOfPeople;
+
+
+            calculatedTotal += bookingTotal;
+
+
+            // ==========================================
+            // CREATE BOOKING
+            // ==========================================
+
+            const bookingResult =
+                await client.query(
+                    `
+                    INSERT INTO booking
+                    (
+                        customerid,
+                        sessionid,
+                        numberofpeople,
+                        totalamount,
+                        status,
+                        orderid
+                    )
+                    VALUES
+                    (
+                        $1,
+                        $2,
+                        $3,
+                        $4,
+                        'Pending',
+                        $5
+                    )
+                    RETURNING
+                        bookingid,
+                        customerid,
+                        sessionid,
+                        bookingdate,
+                        numberofpeople,
+                        totalamount,
+                        status,
+                        orderid
+                    `,
+                    [
+                        customerid,
+                        sessionId,
+                        numberOfPeople,
+                        bookingTotal,
+                        order.orderid
+                    ]
+                );
+
+
+            const booking =
+                bookingResult.rows[0];
+
+
+            // ==========================================
+            // REDUCE AVAILABLE SPACES
+            // ==========================================
+
+            const newAvailableSpaces =
+                Number(session.availablespaces) -
+                numberOfPeople;
+
+
+            await client.query(
+                `
+                UPDATE activitysession
+                SET
+                    availablespaces = $1,
+
+                    status =
+                        CASE
+                            WHEN $1 = 0
+                            THEN 'Full'
+                            ELSE status
+                        END
+
+                WHERE sessionid = $2
+                `,
+                [
+                    newAvailableSpaces,
+                    sessionId
+                ]
+            );
+
+
+            // ==========================================
+            // STORE BOOKING RESPONSE
+            // ==========================================
+
+            createdBookings.push({
+
+                bookingid:
+                    booking.bookingid,
+
+                sessionid:
+                    session.sessionid,
+
+                activityid:
+                    session.activityid,
+
+                activityname:
+                    session.activityname,
+
+                sessiondate:
+                    session.sessiondate,
+
+                starttime:
+                    session.starttime,
+
+                endtime:
+                    session.endtime,
+
+                numberofpeople:
+                    numberOfPeople,
+
+                unitprice:
+                    unitPrice,
+
+                totalamount:
+                    bookingTotal,
+
+                status:
+                    booking.status
+
+            });
+
+        }
+
+
+        // ==========================================
+        // UPDATE ORDER TOTAL
+        // ==========================================
+
+        const updatedOrderResult =
+            await client.query(
+                `
+                UPDATE bookingorder
+
+                SET
+                    totalamount = $1
+
+                WHERE orderid = $2
+
+                RETURNING
+                    orderid,
+                    customerid,
+                    orderdate,
+                    totalamount,
+                    status
+                `,
+                [
+                    calculatedTotal,
+                    order.orderid
+                ]
+            );
+
+
+        const updatedOrder =
+            updatedOrderResult.rows[0];
+
+
+        // ==========================================
+        // COMMIT TRANSACTION
+        // ==========================================
+
+        await client.query("COMMIT");
+
+
+        // ==========================================
+        // SUCCESS RESPONSE
+        // ==========================================
+
+        res.status(201).json({
+
+            message:
+                "Booking order created successfully.",
+
+            order:
+                updatedOrder,
+
+            customer: {
+
+                customerid:
+                    customer.customerid,
+
+                firstname:
+                    customer.firstname,
+
+                lastname:
+                    customer.lastname,
+
+                email:
+                    customer.email
+
+            },
+
+            bookings:
+                createdBookings
+
+        });
+
+
+    } catch (error) {
+
+        // ==========================================
+        // ROLLBACK
+        // ==========================================
+
+        await client.query("ROLLBACK");
+
+
+        console.error(
+            "Booking order creation error:"
+        );
+
+        console.error(error);
+
+
+        // ==========================================
+        // CLIENT-FRIENDLY ERRORS
+        // ==========================================
+
+        if (
+            error.message.includes(
+                "not found"
+            ) ||
+            error.message.includes(
+                "Not enough spaces"
+            ) ||
+            error.message.includes(
+                "not available"
+            ) ||
+            error.message.includes(
+                "Invalid booking item"
+            )
+        ) {
+
+            return res.status(400).json({
+                error: error.message
+            });
+
+        }
+
+
+        // ==========================================
+        // SERVER ERROR
+        // ==========================================
+
+        res.status(500).json({
+
+            error:
+                "Failed to create booking order."
+
+        });
+
+
+    } finally {
+
+        client.release();
 
     }
 
