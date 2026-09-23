@@ -1,49 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="signIn.css">
-        <title>wonderX</title>
-    </head>
 
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <div class="content">
-            <h1>Welcome to WonderX</h1>
-            <p>want to explore more?</p>
-                    
-            <form class="sign_in" id="signInForm">
+    <link rel="stylesheet" href="signIn.css">
 
-                <div class="signinbox">
-                    <span class="icon">📧</span> 
-                    <input type="email" id="emailInput" placeholder="Enter your email">
-                </div>
+    <title>Sign In - WonderX</title>
+</head>
 
-                <div class="signinbox"> 
-                    <span class="icon">🔒</span> 
-                    <input type="password" id="passwordInput" placeholder="Enter your password"> 
-                </div>
+<body>
 
-                <div class="passwordbox">
-                    <label id="Remember">
-                        <input type="checkbox" id="rememberLogin" name="rememberLogin" value="remember_me">Remember me
-                    </label>
+    <div class="content">
 
-                    <button type="button" id="passwordresetbtn">Forgot password?</button>
-                </div>
+        <h1>Welcome to WonderX</h1>
 
-                <button type="button" id="signInBtn">Sign In</button>
-            </form>
+        <p>
+            Want to explore more?
+        </p>
 
-            <p id="or">OR</p>
+        <form class="sign_in" id="signInForm">
 
-            <div class="signUpbox">
-                <p>Don't have an account?</p>
-                <button  type="button" id="signUptn">Sign Up</button>
+            <div class="signinbox">
+
+                <span class="icon">📧</span>
+
+                <input
+                    type="email"
+                    id="emailInput"
+                    placeholder="Enter your email"
+                >
+
             </div>
 
+
+            <div class="signinbox">
+
+                <span class="icon">🔒</span>
+
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Enter your password"
+                >
+
+            </div>
+
+
+            <div class="passwordbox">
+
+                <label id="Remember">
+
+                    <input
+                        type="checkbox"
+                        id="rememberLogin"
+                        name="rememberLogin"
+                        value="remember_me"
+                    >
+
+                    Remember me
+
+                </label>
+
+
+                <button
+                    type="button"
+                    id="passwordresetbtn"
+                >
+                    Forgot password?
+                </button>
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="signInBtn"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <p id="or">OR</p>
+
+
+        <div class="signUpbox">
+
+            <p>Don't have an account?</p>
+
+            <button
+                type="button"
+                id="signUptn"
+            >
+                Sign Up
+            </button>
+
         </div>
-<script src="signIn.js"></script>
-    </body>
+
+    </div>
+
+
+    <script src="signIn.js"></script>
+
+</body>
+
 </html>

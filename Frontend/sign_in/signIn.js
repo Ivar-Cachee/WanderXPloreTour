@@ -1,111 +1,164 @@
-const signInForm = document.getElementById("signInForm");
-const signInButton = document.getElementById("signInBtn");
+const signInForm =
+    document.getElementById("signInForm");
+
+const signInButton =
+    document.getElementById("signInBtn");
+
+const signUpButton =
+    document.getElementById("signUptn");
+
+const passwordResetButton =
+    document.getElementById("passwordresetbtn");
 
 
-signInForm.addEventListener("submit", async function (event) {
+/* ==========================================
+   SIGN IN
+========================================== */
 
-    event.preventDefault();
+signInForm.addEventListener(
+    "submit",
+    async function (event) {
 
+        event.preventDefault();
 
-    // -------------------------
-    // GET FORM VALUES
-    // -------------------------
+        const email =
+            document
+                .getElementById("emailInput")
+                .value
+                .trim();
 
-    const email =
-        document.getElementById("emailInput").value.trim();
-
-    const password =
-        document.getElementById("passwordInput").value;
-
-
-    // -------------------------
-    // BASIC VALIDATION
-    // -------------------------
-
-    if (!email || !password) {
-
-        alert("Please enter your email and password.");
-
-        return;
-    }
+        const password =
+            document
+                .getElementById("passwordInput")
+                .value;
 
 
-    // Prevent double-clicking while request is running
-    signInButton.disabled = true;
-    signInButton.textContent = "Signing In...";
+        if (!email || !password) {
 
-
-    try {
-
-        // -------------------------
-        // SEND LOGIN REQUEST
-        // -------------------------
-
-        const response = await fetch("/api/login", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
-
-        });
-
-
-        const data = await response.json();
-
-
-        // -------------------------
-        // HANDLE ERROR
-        // -------------------------
-
-        if (!response.ok) {
-
-            alert(data.error || "Login failed.");
+            alert(
+                "Please enter your email and password."
+            );
 
             return;
         }
 
 
-        // -------------------------
-        // LOGIN SUCCESSFUL
-        // -------------------------
+        signInButton.disabled = true;
 
-        console.log("Logged in user:", data.user);
-
-
-        // Temporary storage for testing
-        localStorage.setItem(
-            "currentUser",
-            JSON.stringify(data.user)
-        );
+        signInButton.textContent =
+            "Signing In...";
 
 
-        alert(
-            `Welcome back, ${data.user.username}!`
-        );
+        try {
+
+            const response =
+                await fetch(
+                    "/api/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
 
 
-        // Go to home page
-        window.location.href = "../home.html";
+            const data =
+                await response.json();
 
 
-    } catch (error) {
+            if (!response.ok) {
 
-        console.error("Login request failed:", error);
+                alert(
+                    data.error ||
+                    "Login failed."
+                );
 
-        alert("Could not connect to the server.");
+                return;
+            }
 
-    } finally {
 
-        signInButton.disabled = false;
-        signInButton.textContent = "Sign In";
+            console.log(
+                "Logged in user:",
+                data.user
+            );
+
+
+            localStorage.setItem(
+                "currentUser",
+                JSON.stringify(data.user)
+            );
+
+
+            alert(
+                `Welcome back, ${
+                    data.user.username ||
+                    data.user.firstname
+                }!`
+            );
+
+
+            window.location.href =
+                "../home.html";
+
+
+        } catch (error) {
+
+            console.error(
+                "Login request failed:",
+                error
+            );
+
+            alert(
+                "Could not connect to the server."
+            );
+
+
+        } finally {
+
+            signInButton.disabled = false;
+
+            signInButton.textContent =
+                "Sign In";
+
+        }
 
     }
+);
 
-});
+
+/* ==========================================
+   SIGN UP
+========================================== */
+
+signUpButton.addEventListener(
+    "click",
+    function () {
+
+        window.location.href =
+            "signup.html";
+
+    }
+);
+
+
+/* ==========================================
+   FORGOT PASSWORD
+========================================== */
+
+passwordResetButton.addEventListener(
+    "click",
+    function () {
+
+        window.location.href =
+            "reset-password.html";
+
+    }
+);

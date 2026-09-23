@@ -1,118 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
+<head>
 
-        <meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-        <link rel="stylesheet" href="signup.css">
+    <link
+        rel="stylesheet"
+        href="signup.css"
+    >
 
-        <title>wonderX Tourism</title>
+    <title>Sign Up - WonderX</title>
 
-    </head>
+</head>
 
-    <body>
-        
-        <div class="signinContainer">
-            <h1 class="signupHeader">Sign Up To WonderX</h1>
-            <form id="signupForm">
+<body>
 
-                <div class="signupFields">
+    <div class="signinContainer">
 
-                    <div class="firstNamebox">
-
-                        <label for="firstname">First Name:</label>
-
-                        <input id="firstname" type="text">
-
-                    </div>
+        <h1 class="signupHeader">
+            Sign Up To WonderX
+        </h1>
 
 
-                    <div class="surnamebox">
+        <form id="signupForm">
 
-                        <label for="surname">Last Name:</label>
-
-                        <input id="surname" type="text">
-
-                    </div>
+            <div class="signupFields">
 
 
-                    <div class="Emailbox">
+                <div class="firstNamebox">
 
-                        <label for="Email">Email:</label>
-
-                        <input id="Email" type="email">
-
-                    </div>
-
-
-                    <div class="usernamebox">
-
-                        <label for="username">Username:</label>
-
-                        <input id="username" type="text">
-
-                    </div>
-
-
-                    <div class="passwordbox">
-
-                        <label for="Password">Password:</label>
-
-                        <input id="Password" type="password">
-
-                    </div>
-
-
-                    <div class="conPasswordbox">
-
-                        <label for="conPassword">Confirm Password:</label>
-
-                        <input id="conPassword" type="password">
-
-                    </div>
-
-                </div>
-
-
-                <div class="agreementbox">
-
-                    <label>
-
-                        <input id="agreement" type="checkbox">
-
-                        I agree to the Terms & Conditions
-
+                    <label for="firstname">
+                        First Name:
                     </label>
 
+                    <input
+                        id="firstname"
+                        type="text"
+                        placeholder="Enter your first name"
+                    >
+
                 </div>
 
 
-                <button id="signupBtn" type="submit">
-                    Sign Up
-                </button>
+                <div class="surnamebox">
 
-            </form>
+                    <label for="surname">
+                        Last Name:
+                    </label>
+
+                    <input
+                        id="surname"
+                        type="text"
+                        placeholder="Enter your last name"
+                    >
+
+                </div>
 
 
-            <div class="signinbox">
+                <div class="Emailbox">
 
-                <label>
-                    Already have an account?
-                </label>
+                    <label for="Email">
+                        Email:
+                    </label>
 
-                <button id="signinBtn" type="button">
-                    Sign In
-                </button>
+                    <input
+                        id="Email"
+                        type="email"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="phonebox">
+
+                    <label for="phone">
+                        Phone Number:
+                    </label>
+
+                    <input
+                        id="phone"
+                        type="tel"
+                        placeholder="e.g. 27681234567"
+                    >
+
+                </div>
+
+
+                <div class="usernamebox">
+
+                    <label for="username">
+                        Username:
+                    </label>
+
+                    <input
+                        id="username"
+                        type="text"
+                        placeholder="Create a username"
+                    >
+
+                </div>
+
+
+                <div class="passwordbox">
+
+                    <label for="Password">
+                        Password:
+                    </label>
+
+                    <input
+                        id="Password"
+                        type="password"
+                        placeholder="At least 8 characters"
+                    >
+
+                </div>
+
+
+                <div class="conPasswordbox">
+
+                    <label for="conPassword">
+                        Confirm Password:
+                    </label>
+
+                    <input
+                        id="conPassword"
+                        type="password"
+                        placeholder="Confirm your password"
+                    >
+
+                </div>
 
             </div>
 
+
+            <button
+                id="signupBtn"
+                type="submit"
+            >
+                Sign Up
+            </button>
+
+        </form>
+
+
+        <div class="signinbox">
+
+            <label>
+                Already have an account?
+            </label>
+
+            <button
+                id="signinBtn"
+                type="button"
+            >
+                Sign In
+            </button>
+
         </div>
 
-        <script src="signup.js"></script>
+    </div>
 
-    </body>
+
+    <script src="signup.js"></script>
+
+</body>
 
 </html>

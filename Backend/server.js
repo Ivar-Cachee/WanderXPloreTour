@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const crypto = require("crypto");
+const bcrypt = require("bcrypt");
 const { Pool } = require("pg");
 const { Resend } = require("resend");
 require("dotenv").config();
@@ -28,7 +30,85 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 console.log("Resend configured.");
 
+// ==========================================
+// INFOBIP SMS CONFIGURATION
+// ==========================================
 
+const resetCodes = new Map();
+
+
+// ==========================================
+// SEND SMS THROUGH INFOBIP
+// ==========================================
+
+async function sendSMS(phoneNumber, message) {
+
+    const response = await fetch(
+        `${process.env.INFOBIP_BASE_URL}/sms/2/text/advanced`,
+        {
+            method: "POST",
+
+            headers: {
+                "Authorization":
+                    `App ${process.env.INFOBIP_API_KEY}`,
+
+                "Content-Type":
+                    "application/json",
+
+                "Accept":
+                    "application/json"
+            },
+
+            body: JSON.stringify({
+
+                messages: [
+
+                    {
+                        destinations: [
+
+                            {
+                                to: phoneNumber
+                            }
+
+                        ],
+
+                        from: "WanderXPlore",
+
+                        text: message
+
+                    }
+
+                ]
+
+            })
+        }
+    );
+
+
+    const data = await response.json();
+
+
+    if (!response.ok) {
+
+        console.error(
+            "Infobip SMS error:"
+        );
+
+        console.error(data);
+
+        throw new Error(
+            "Failed to send SMS."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+console.log("Infobip SMS configured.");
 // ==========================================
 // DATABASE CONFIGURATION
 // ==========================================
@@ -915,19 +995,19 @@ app.delete("/api/activities/:id", async (req, res) => {
 
 });
 
-
 // ==========================================
 // REGISTER USER
 // ==========================================
 
 app.post("/api/register", async (req, res) => {
 
-    const {
-        firstName,
-        lastName,
-        email,
-        phone,
-        password
+     const {
+    firstName,
+    lastName,
+    email,
+    phone,
+    username,
+    password
     } = req.body;
 
     try {
@@ -950,33 +1030,45 @@ app.post("/api/register", async (req, res) => {
 
         }
 
+
+        // ==========================================
+        // HASH PASSWORD
+        // ==========================================
+
+        const hashedPassword =
+            await bcrypt.hash(password, 12);
+
+
         // Create customer
         const result = await pool.query(
-            `
-            INSERT INTO customer
-            (
-                firstname,
-                lastname,
-                email,
-                phone,
-                passwordhash
-            )
-            VALUES ($1, $2, $3, $4, $5)
-            RETURNING
-                customerid,
-                firstname,
-                lastname,
-                email,
-                phone
-            `,
-            [
-                firstName,
-                lastName,
-                email,
-                phone,
-                password
-            ]
-        );
+    `
+    INSERT INTO customer
+    (
+        firstname,
+        lastname,
+        email,
+        phone,
+        username,
+        passwordhash
+    )
+    VALUES ($1, $2, $3, $4, $5, $6)
+    RETURNING
+        customerid,
+        firstname,
+        lastname,
+        email,
+        phone,
+        username
+    `,
+    [
+        firstName,
+        lastName,
+        email,
+        phone,
+        username,
+        hashedPassword
+    ]
+);
 
         res.status(201).json({
             message: "Registration successful",
@@ -995,7 +1087,6 @@ app.post("/api/register", async (req, res) => {
     }
 
 });
-
 
 // ==========================================
 // LOGIN
@@ -1037,11 +1128,19 @@ app.post("/api/login", async (req, res) => {
 
         const customer = result.rows[0];
 
-        if (password !== customer.passwordhash) {
-            return res.status(401).json({
-                error: "Invalid email or password"
-            });
-        }
+       const passwordMatches =
+        await bcrypt.compare(
+        password,
+        customer.passwordhash
+        );
+
+        if (!passwordMatches) {
+
+        return res.status(401).json({
+        error: "Invalid email or password"
+       });
+
+      }
 
         delete customer.passwordhash;
 
@@ -1062,6 +1161,429 @@ app.post("/api/login", async (req, res) => {
     }
 
 });
+
+// ==========================================
+// PASSWORD RESET - SEND OTP
+// ==========================================
+
+app.post("/api/forgot-password", async (req, res) => {
+
+    const { phone } = req.body;
+
+
+    if (!phone) {
+
+        return res.status(400).json({
+            error: "Phone number is required."
+        });
+
+    }
+
+
+    // Check South African phone format
+    if (!/^27[0-9]{9}$/.test(phone.trim())) {
+
+        return res.status(400).json({
+            error:
+                "Please enter your South African phone number in this format: 27681234567"
+        });
+
+    }
+
+
+    const phoneKey =
+        phone.trim();
+
+
+    try {
+
+        // Find customer using phone number
+        const result = await pool.query(
+            `
+            SELECT
+                customerid,
+                firstname,
+                email,
+                phone
+            FROM customer
+            WHERE phone = $1
+            `,
+            [phoneKey]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                error:
+                    "No account was found with that phone number."
+            });
+
+        }
+
+
+        const customer =
+            result.rows[0];
+
+
+        // Make sure the account has a phone number
+        if (!customer.phone) {
+
+            return res.status(400).json({
+                error:
+                    "This account does not have a phone number."
+            });
+
+        }
+
+
+        // Generate 6-digit OTP
+        const otp =
+            crypto.randomInt(
+                100000,
+                1000000
+            ).toString();
+
+
+        // OTP expires in 5 minutes
+        const expiresAt =
+            Date.now() + (5 * 60 * 1000);
+
+
+        // Store OTP using phone number
+        resetCodes.set(
+            phoneKey,
+            {
+                otp: otp,
+                expiresAt: expiresAt,
+                attempts: 0,
+                verified: false
+            }
+        );
+
+
+        // SMS message
+        const message =
+            `WanderXPlore password reset code: ${otp}. This code expires in 5 minutes.`;
+
+
+        // Send SMS
+        await sendSMS(
+            customer.phone,
+            message
+        );
+
+
+        console.log(
+            `Password reset OTP sent to ${customer.phone}`
+        );
+
+
+        res.json({
+
+            success: true,
+
+            message:
+                "A password reset code has been sent to your phone."
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Forgot password error:"
+        );
+
+        console.error(error);
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to send password reset code."
+
+        });
+
+    }
+
+});
+
+
+// ==========================================
+// PASSWORD RESET - VERIFY OTP
+// ==========================================
+
+app.post("/api/verify-reset-code", async (req, res) => {
+
+    const {
+        phone,
+        code
+    } = req.body;
+
+
+    if (!phone || !code) {
+
+        return res.status(400).json({
+
+            error:
+                "Phone number and verification code are required."
+
+        });
+
+    }
+
+
+    const phoneKey =
+        phone.trim();
+
+
+    const resetData =
+        resetCodes.get(phoneKey);
+
+
+    if (!resetData) {
+
+        return res.status(400).json({
+
+            error:
+                "No password reset request was found."
+
+        });
+
+    }
+
+
+    // Check expiry
+    if (Date.now() > resetData.expiresAt) {
+
+        resetCodes.delete(phoneKey);
+
+        return res.status(400).json({
+
+            error:
+                "The verification code has expired."
+
+        });
+
+    }
+
+
+    // Limit incorrect attempts
+    if (resetData.attempts >= 5) {
+
+        resetCodes.delete(phoneKey);
+
+        return res.status(429).json({
+
+            error:
+                "Too many incorrect attempts. Please request a new code."
+
+        });
+
+    }
+
+
+    // Check OTP
+    if (code.toString() !== resetData.otp) {
+
+        resetData.attempts++;
+
+        return res.status(400).json({
+
+            error:
+                "Incorrect verification code."
+
+        });
+
+    }
+
+
+    // OTP is correct
+    resetData.verified = true;
+
+
+    // Allow password reset for 10 minutes
+    resetData.verifiedUntil =
+        Date.now() + (10 * 60 * 1000);
+
+
+    res.json({
+
+        success: true,
+
+        message:
+            "Verification successful. You can now reset your password."
+
+    });
+
+});
+
+
+// ==========================================
+// PASSWORD RESET - NEW PASSWORD
+// ==========================================
+
+app.post("/api/reset-password", async (req, res) => {
+
+    const {
+        phone,
+        newPassword
+    } = req.body;
+
+
+    if (!phone || !newPassword) {
+
+        return res.status(400).json({
+
+            error:
+                "Phone number and new password are required."
+
+        });
+
+    }
+
+
+    if (newPassword.length < 8) {
+
+        return res.status(400).json({
+
+            error:
+                "Password must be at least 8 characters long."
+
+        });
+
+    }
+
+
+    const phoneKey =
+        phone.trim();
+
+
+    const resetData =
+        resetCodes.get(phoneKey);
+
+
+    if (!resetData) {
+
+        return res.status(400).json({
+
+            error:
+                "No password reset request was found."
+
+        });
+
+    }
+
+
+    // Make sure OTP was verified
+    if (!resetData.verified) {
+
+        return res.status(403).json({
+
+            error:
+                "Please verify the SMS code first."
+
+        });
+
+    }
+
+
+    // Check verification expiry
+    if (
+        !resetData.verifiedUntil ||
+        Date.now() > resetData.verifiedUntil
+    ) {
+
+        resetCodes.delete(phoneKey);
+
+        return res.status(400).json({
+
+            error:
+                "Password reset verification has expired."
+
+        });
+
+    }
+
+
+    try {
+
+        // Hash new password
+        const hashedPassword =
+            await bcrypt.hash(
+                newPassword,
+                12
+            );
+
+
+        // Update password using phone number
+        const result = await pool.query(
+            `
+            UPDATE customer
+
+            SET passwordhash = $1
+
+            WHERE phone = $2
+
+            RETURNING
+                customerid,
+                email,
+                phone
+            `,
+            [
+                hashedPassword,
+                phoneKey
+            ]
+        );
+
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+
+                error:
+                    "Customer account not found."
+
+            });
+
+        }
+
+
+        // Remove used OTP
+        resetCodes.delete(phoneKey);
+
+
+        res.json({
+
+            success: true,
+
+            message:
+                "Password reset successfully. You can now sign in."
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Reset password error:"
+        );
+
+        console.error(error);
+
+
+        res.status(500).json({
+
+            error:
+                "Failed to reset password."
+
+        });
+
+    }
+
+});
+
 
 // ==========================================
 // SEND INVOICE EMAIL

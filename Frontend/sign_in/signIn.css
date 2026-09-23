@@ -1,131 +1,265 @@
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    width: 100vw;
-    height: 100vh;
-    margin: 0;
-    color: rgb(0, 0, 0);
+    min-height: 100vh;
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background: #eaf4fb;
+
+    color: #314b60;
 }
 
-/* Everything inside the content */
 .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 420px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(72, 116, 145, 0.15);
+
     text-align: center;
 }
 
-/* Sign-in section */
-.sign_in {
-    margin-top: 20px;
+
+/* ==========================================
+   HEADING
+========================================== */
+
+h1 {
+    color: #3b6f96;
+
+    font-size: 29px;
+
+    margin-bottom: 8px;
 }
 
-/* Email and password rows */
+.content > p {
+    color: #7892a5;
+
+    margin-bottom: 28px;
+
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   INPUT BOX
+========================================== */
+
 .signinbox {
     position: relative;
-    width: 350px;
-    margin-bottom: 10px;
-}
-
-/* Put the icon inside the input */
-.icon {
-    display: inline-block;
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    
-    transform: translateY(-50%);
-
-    font-size: 18px;
-    z-index: 1;
-}
-
-/* Email and password inputs */
-#emailInput,
-#passwordInput {
-    width: 350px;
-    height: 35px;
-
-    border-radius: 5px;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-
-    font-size: medium;
-    padding: 0 50px;
-}
-
-/* Remember me + Forgot password */
-.passwordbox {
-    width: 350px;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
 
-    margin: 0 auto 15px auto;
+    width: 100%;
+
+    margin-bottom: 17px;
 }
 
-/* Remember me */
-#Remember {
-    font-size: medium;
+.icon {
+    position: absolute;
+
+    left: 14px;
+
+    font-size: 17px;
 }
 
-/* Checkbox */
-#Remember input[type="checkbox"] {
-    accent-color: green;
+.signinbox input {
+    width: 100%;
+
+    padding: 13px 15px 13px 43px;
+
+    border: 1px solid #c8dce9;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 15px;
+
+    color: #314b60;
+
+    background: #fbfdff;
 }
 
-/* Forgot password button */
-#passwordresetbtn {
-    background: none;
-    border: none;
+.signinbox input:focus {
+    border-color: #76a9ca;
 
-    font-weight: bold;
-    font-size: medium;
+    box-shadow: 0 0 0 3px rgba(118, 169, 202, 0.12);
 }
 
-/* Sign In button */
-#signInBtn {
-    width: 350px;
-    height: 35px;
 
-    background-color: green;
+/* ==========================================
+   PASSWORD OPTIONS
+========================================== */
 
-    border-radius: 5px;
-    border: none;
-
-    font-weight: bold;
-    font-size: large;
-}
-
-/* OR */
-#or {
-    margin: 20px 0;
-}
-
-/* Sign-up section */
-.signUpbox {
+.passwordbox {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 10px;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 5px 0 22px;
+
+    font-size: 13px;
 }
 
-/* Sign Up button */
-#signUptn {
-    background: none;
+#Remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #71889a;
+}
+
+#rememberLogin {
+    accent-color: #76a9ca;
+}
+
+#passwordresetbtn {
     border: none;
 
-    color: green;
-    font-weight: bolder;
-    font-size: large;
+    background: none;
+
+    color: #5d91b4;
+
+    cursor: pointer;
+
+    font-size: 13px;
 }
 
-/* All buttons */
-button {
+#passwordresetbtn:hover {
+    color: #3b6f96;
+
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   SIGN IN BUTTON
+========================================== */
+
+#signInBtn {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #72a6c8;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
     cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#signInBtn:hover {
+    background: #5f93b7;
+}
+
+#signInBtn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   OR
+========================================== */
+
+#or {
+    margin: 24px 0;
+
+    color: #9aadb9;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   SIGN UP
+========================================== */
+
+.signUpbox {
+    text-align: center;
+}
+
+.signUpbox p {
+    color: #7892a5;
+
+    margin-bottom: 11px;
+
+    font-size: 14px;
+}
+
+#signUptn {
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #72a6c8;
+
+    border-radius: 9px;
+
+    background: white;
+
+    color: #5d91b4;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#signUptn:hover {
+    background: #edf6fb;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 500px) {
+
+    .content {
+        width: 90%;
+
+        padding: 30px 25px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
 }
