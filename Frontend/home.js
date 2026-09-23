@@ -16,8 +16,121 @@ let activities = [];
 let categories = [];
 
 let tripCart = [];
-
+let tripGuests = 2;
 let appliedPromotion = null;
+
+
+/*
+=========================================================
+MY TRIP STORAGE
+=========================================================
+*/
+
+function getTripStorageKey() {
+
+    if (!loggedInUser) {
+        return null;
+    }
+
+    return `wanderxploreTrip_${loggedInUser.customerid}`;
+
+}
+
+function saveTripForUser() {
+
+    const storageKey =
+        getTripStorageKey();
+
+    if (!storageKey) {
+        return;
+    }
+
+    const tripData = {
+
+        guests:
+            tripGuests,
+
+        items:
+            tripCart
+
+    };
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(tripData)
+    );
+
+}
+function loadTripForUser() {
+
+    const storageKey =
+        getTripStorageKey();
+
+    if (!storageKey) {
+        return;
+    }
+
+    const savedTrip =
+        localStorage.getItem(
+            storageKey
+        );
+
+    if (!savedTrip) {
+
+        tripCart = [];
+        tripGuests = 2;
+
+        return;
+
+    }
+
+    try {
+
+        const tripData =
+            JSON.parse(
+                savedTrip
+            );
+
+        tripCart =
+            Array.isArray(
+                tripData.items
+            )
+                ? tripData.items
+                : [];
+
+        tripGuests =
+            Number(
+                tripData.guests
+            ) || 2;
+
+
+        if (tripGuestsSelect) {
+
+            tripGuestsSelect.value =
+                String(tripGuests);
+
+        }
+
+
+        updateTripCount();
+
+        renderTrip();
+
+        updateTripSummary();
+
+    } catch (error) {
+
+        console.error(
+            "Trip loading error:",
+            error
+        );
+
+        tripCart = [];
+        tripGuests = 2;
+
+    }
+
+}
 
 let selectedActivity = null;
 
@@ -82,6 +195,9 @@ const tripButton =
 
 const tripCount =
     document.getElementById("trip-count");
+
+const tripGuestsSelect =
+    document.getElementById("trip-guests");
 
 const tripModal =
     document.getElementById("trip-modal");
@@ -230,6 +346,36 @@ const loginEmail =
 const loginPassword =
     document.getElementById(
         "login-password"
+    );
+
+const loginView =
+    document.getElementById(
+        "login-view"
+    );
+
+const registerView =
+    document.getElementById(
+        "register-view"
+    );
+
+const showRegisterButton =
+    document.getElementById(
+        "show-register"
+    );
+
+const showLoginButton =
+    document.getElementById(
+        "show-login"
+    );
+
+const registerForm =
+    document.getElementById(
+        "register-form"
+    );
+
+const registerMessage =
+    document.getElementById(
+        "register-message"
     );
 
 const footerLogin =
@@ -457,6 +603,8 @@ function logoutUser(
     showMessage = true
 ) {
 
+    saveTripForUser();
+
     loggedInUser = null;
 
 
@@ -548,12 +696,58 @@ function registerUserActivity() {
     }
 );
 
+function showRegister() {
 
+    loginView.style.display =
+        "none";
+
+    registerView.style.display =
+        "block";
+
+    loginMessage.textContent =
+        "";
+
+    registerMessage.textContent =
+        "";
+
+}
+
+
+function showLogin() {
+
+    registerView.style.display =
+        "none";
+
+    loginView.style.display =
+        "block";
+
+    loginMessage.textContent =
+        "";
+
+    registerMessage.textContent =
+        "";
+
+}
 // =========================================================
 // EVENT LISTENERS
 // =========================================================
 
 function setupEventListeners() {
+
+    tripGuestsSelect.addEventListener(
+    "change",
+    function () {
+
+        tripGuests =
+            Number(
+                tripGuestsSelect.value
+            );
+            saveTripForUser();
+
+        updateTripSummary();
+
+    }
+);
 
     tripButton.addEventListener(
         "click",
@@ -616,21 +810,75 @@ function setupEventListeners() {
 
 
     modalAddTrip.addEventListener(
-        "click",
-        function () {
+    "click",
+    function () {
 
-            if (!selectedActivity) {
-                return;
-            }
+        if (!selectedActivity) {
+            return;
+        }
 
-            addToTrip(
-                selectedActivity
+        const dateInput =
+            document.getElementById(
+                "activity-booking-date"
             );
 
-            closeActivityDetails();
+        const selectedSessionButton =
+            document.querySelector(
+                ".session-button.selected"
+            );
+
+        const bookingDate =
+            dateInput
+                ? dateInput.value
+                : "";
+
+        const selectedSession =
+            selectedSessionButton
+                ? selectedSessionButton.dataset.session
+                : null;
+
+
+        if (!bookingDate && !selectedSession) {
+
+            showToast(
+                "Please select a date and session."
+            );
+
+            return;
 
         }
-    );
+
+
+        if (!bookingDate) {
+
+            showToast(
+                "Please select a date."
+            );
+
+            return;
+
+        }
+
+
+        if (!selectedSession) {
+
+            showToast(
+                "Please select a session."
+            );
+
+            return;
+
+        }
+
+
+        addToTrip(
+            selectedActivity
+        );
+
+        closeActivityDetails();
+
+    }
+);
 
 
     loginButton.addEventListener(
@@ -666,6 +914,17 @@ function setupEventListeners() {
         "submit",
         handleLogin
     );
+
+    showRegisterButton.addEventListener(
+    "click",
+    showRegister
+);
+
+
+showLoginButton.addEventListener(
+    "click",
+    showLogin
+);
 
 
     footerLogin.addEventListener(
@@ -1258,16 +1517,16 @@ function renderActivities(
                 );
 
 
-            addButton.addEventListener(
-                "click",
-                function () {
+           addButton.addEventListener(
+    "click",
+    function () {
 
-                    addToTrip(
-                        activity
-                    );
+        openActivityDetails(
+            activity
+        );
 
-                }
-            );
+    }
+);
 
 
             activityGrid.appendChild(
@@ -1413,50 +1672,33 @@ function getActivityLocation(
 // ACTIVITY DETAILS
 // =========================================================
 
-function openActivityDetails(
-    activity
-) {
+function openActivityDetails(activity) {
 
-    selectedActivity =
-        activity;
-
+    selectedActivity = activity;
 
     activityModalTitle.textContent =
         activity.name;
 
-
     activityModalLocation.textContent =
-        getActivityLocation(
-            activity.locationid
-        );
-
+        getActivityLocation(activity.locationid);
 
     activityModalImage.src =
-        getActivityImage(
-            activity
-        );
-
+        getActivityImage(activity);
 
     activityModalImage.alt =
         activity.name;
-
 
     activityModalDescription.textContent =
         activity.description ||
         "Discover this South African experience.";
 
-
     activityModalPrice.textContent =
-        `R${Number(
-            activity.price || 0
-        ).toFixed(2)}`;
-
+        `R${Number(activity.price || 0).toFixed(2)}`;
 
     activityModalDuration.textContent =
         activity.durationminutes
             ? `${activity.durationminutes} minutes`
             : "Flexible";
-
 
     activityModalCapacity.textContent =
         activity.capacity
@@ -1464,9 +1706,259 @@ function openActivityDetails(
             : "Not specified";
 
 
-    activityModal.classList.add(
-        "show"
+    // ==========================================
+    // CREATE BOOKING CONTROLS
+    // ==========================================
+
+    createBookingControls();
+
+
+    activityModal.classList.add("show");
+
+}
+
+function createBookingControls() {
+
+    // Remove old controls if they already exist
+    const oldControls =
+        document.getElementById(
+            "activity-booking-controls"
+        );
+
+    if (oldControls) {
+        oldControls.remove();
+    }
+
+
+    const controls =
+        document.createElement("div");
+
+    controls.id =
+        "activity-booking-controls";
+
+
+    controls.innerHTML = `
+
+        <div class="booking-controls">
+
+            <h3>
+                Book this activity
+            </h3>
+
+
+            <div class="booking-control-group">
+
+                <label for="activity-booking-date">
+                    DATE
+                </label>
+
+                <input
+                    type="date"
+                    id="activity-booking-date"
+                >
+
+            </div>
+
+
+            <div class="booking-control-group">
+
+                <label>
+                    SESSION
+                </label>
+
+                <div class="session-buttons">
+
+                    <button
+                        type="button"
+                        class="session-button"
+                        data-session="morning"
+                    >
+                        <strong>
+                            Morning
+                        </strong>
+
+                        <span>
+                            10:00 – 12:00
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="session-button"
+                        data-session="midday"
+                    >
+                        <strong>
+                            Midday
+                        </strong>
+
+                        <span>
+                            13:00 – 15:00
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="session-button"
+                        data-session="afternoon"
+                    >
+                        <strong>
+                            Afternoon
+                        </strong>
+
+                        <span>
+                            16:00 – 18:00
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-control-group">
+
+                <label for="activity-booking-guests">
+                    GUESTS
+                </label>
+
+                <select
+                    id="activity-booking-guests"
+                >
+
+                    <option value="1">
+                        1 Guest
+                    </option>
+
+                    <option value="2" selected>
+                        2 Guests
+                    </option>
+
+                    <option value="3">
+                        3 Guests
+                    </option>
+
+                    <option value="4">
+                        4 Guests
+                    </option>
+
+                    <option value="5">
+                        5 Guests
+                    </option>
+
+                    <option value="6">
+                        6 Guests
+                    </option>
+
+                    <option value="7">
+                        7 Guests
+                    </option>
+
+                    <option value="8">
+                        8 Guests
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <p
+                id="booking-selection-message"
+                class="booking-selection-message"
+            >
+                Select a date and session.
+            </p>
+
+
+            <button
+                type="button"
+                class="confirm-activity-booking"
+                id="confirm-activity-booking"
+            >
+                Confirm Booking
+            </button>
+
+        </div>
+
+    `;
+
+
+    // Put booking controls before the existing Add button
+    modalAddTrip.parentElement.insertBefore(
+        controls,
+        modalAddTrip
     );
+
+
+    // ==========================================
+    // SESSION BUTTONS
+    // ==========================================
+
+    const sessionButtons =
+        controls.querySelectorAll(
+            ".session-button"
+        );
+
+
+    let selectedSession = null;
+
+
+    sessionButtons.forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    sessionButtons.forEach(
+                        function (otherButton) {
+
+                            otherButton.classList.remove(
+                                "selected"
+                            );
+
+                        }
+                    );
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+
+                    selectedSession =
+                        button.dataset.session;
+
+
+                   const message =
+    document.getElementById(
+        "booking-selection-message"
+    );
+
+if (message) {
+
+    message.textContent =
+        "Date and session selected.";
+
+}
+
+                }
+            );
+
+        }
+    );
+
+
+    // ==========================================
+    // CONFIRM BOOKING
+    // ==========================================
+
+   
 
 }
 
@@ -1485,62 +1977,43 @@ function closeActivityDetails() {
 // =========================================================
 // ADD TO TRIP
 // =========================================================
-
-function addToTrip(
-    activity
-) {
+function addToTrip(activity) {
 
     const existingItem =
         tripCart.find(
-            function (item) {
-
-                return (
-                    item.activityid ===
-                    activity.activityid
-                );
-
-            }
+            item =>
+                item.activityid === activity.activityid
         );
-
 
     if (existingItem) {
 
-        existingItem.quantity++;
+        showToast(
+            `${activity.name} is already in your trip.`
+        );
 
-    } else {
-
-        tripCart.push({
-
-            activityid:
-                activity.activityid,
-
-            name:
-                activity.name,
-
-            price:
-                Number(
-                    activity.price || 0
-                ),
-
-            image:
-                getActivityImage(
-                    activity
-                ),
-
-            quantity: 1
-
-        });
-
+        return;
     }
 
+    tripCart.push({
+        activityid: activity.activityid,
+        name: activity.name,
+        price: activity.price,
+        image: activity.image
+    });
+    saveTripForUser();
 
     updateTripCount();
 
-    showToast(
-        `${activity.name} added to My Trip.`
-    );
+    renderTrip();
 
+    updateTripSummary();
+
+    showToast(
+        `${activity.name} added to your trip.`
+    );
 }
+
+
 
 
 // =========================================================
@@ -1562,6 +2035,7 @@ function removeFromTrip(
 
             }
         );
+        saveTripForUser();
 
 
     updateTripCount();
@@ -1575,71 +2049,18 @@ function removeFromTrip(
 // CHANGE QUANTITY
 // =========================================================
 
-function changeQuantity(
-    activityId,
-    change
-) {
 
-    const item =
-        tripCart.find(
-            function (tripItem) {
-
-                return (
-                    tripItem.activityid ===
-                    activityId
-                );
-
-            }
-        );
-
-
-    if (!item) {
-        return;
-    }
-
-
-    item.quantity += change;
-
-
-    if (item.quantity <= 0) {
-
-        removeFromTrip(
-            activityId
-        );
-
-        return;
-
-    }
-
-
-    updateTripCount();
-
-    renderTrip();
-
-}
 
 
 // =========================================================
 // CART COUNT
 // =========================================================
 
+
 function updateTripCount() {
 
     const count =
-        tripCart.reduce(
-            function (
-                total,
-                item
-            ) {
-
-                return (
-                    total +
-                    item.quantity
-                );
-
-            },
-            0
-        );
+        tripCart.length;
 
 
     tripCount.textContent =
@@ -1648,26 +2069,15 @@ function updateTripCount() {
 }
 
 
+
+
 // =========================================================
 // CALCULATE PEOPLE
 // =========================================================
 
 function calculatePeople() {
 
-    return tripCart.reduce(
-        function (
-            total,
-            item
-        ) {
-
-            return (
-                total +
-                item.quantity
-            );
-
-        },
-        0
-    );
+    return tripGuests;
 
 }
 
@@ -1678,6 +2088,10 @@ function calculatePeople() {
 
 function calculateSubtotal() {
 
+    const people =
+        calculatePeople();
+
+
     return tripCart.reduce(
         function (
             total,
@@ -1687,8 +2101,8 @@ function calculateSubtotal() {
             return (
                 total +
                 (
-                    item.price *
-                    item.quantity
+                    Number(item.price) *
+                    people
                 )
             );
 
@@ -1699,9 +2113,11 @@ function calculateSubtotal() {
 }
 
 
+
 // =========================================================
 // RENDER TRIP
 // =========================================================
+
 
 function renderTrip() {
 
@@ -1787,35 +2203,6 @@ function renderTrip() {
 
                 </div>
 
-
-                <div class="trip-item-controls">
-
-                    <button
-                        type="button"
-                        class="quantity-btn"
-                        data-action="decrease"
-                        data-id="${item.activityid}"
-                    >
-                        −
-                    </button>
-
-
-                    <span class="quantity">
-                        ${item.quantity}
-                    </span>
-
-
-                    <button
-                        type="button"
-                        class="quantity-btn"
-                        data-action="increase"
-                        data-id="${item.activityid}"
-                    >
-                        +
-                    </button>
-
-                </div>
-
             `;
 
 
@@ -1851,41 +2238,11 @@ function renderTrip() {
         );
 
 
-    tripItems
-        .querySelectorAll(
-            ".quantity-btn"
-        )
-        .forEach(
-            function (button) {
-
-                button.addEventListener(
-                    "click",
-                    function () {
-
-                        const change =
-                            button.dataset.action ===
-                            "increase"
-                                ? 1
-                                : -1;
-
-
-                        changeQuantity(
-                            Number(
-                                button.dataset.id
-                            ),
-                            change
-                        );
-
-                    }
-                );
-
-            }
-        );
-
-
     updateTripSummary();
 
 }
+
+
 
 
 // =========================================================
@@ -2346,10 +2703,11 @@ async function handleLogin(
 
 
         loggedInUser =
-            data.user;
+    data.user;
 
+loadTripForUser();
 
-        saveSession();
+saveSession();
 
 
         loginMessage.textContent =

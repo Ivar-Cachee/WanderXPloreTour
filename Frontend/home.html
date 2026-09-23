@@ -708,6 +708,58 @@
             Review your selected activities before booking.
         </p>
 
+        <div class="trip-guests">
+
+    <label for="trip-guests">
+        Number of people
+    </label>
+
+    <select id="trip-guests">
+
+        <option value="1">
+            1 Guest
+        </option>
+
+        <option value="2" selected>
+            2 Guests
+        </option>
+
+        <option value="3">
+            3 Guests
+        </option>
+
+        <option value="4">
+            4 Guests
+        </option>
+
+        <option value="5">
+            5 Guests
+        </option>
+
+        <option value="6">
+            6 Guests
+        </option>
+
+        <option value="7">
+            7 Guests
+        </option>
+
+        <option value="8">
+            8 Guests
+        </option>
+
+        <option value="9">
+            9 Guests
+        </option>
+
+        <option value="10">
+            10 Guests
+        </option>
+
+    </select>
+
+</div>
+
 
         <div
             id="trip-items"
@@ -862,16 +914,23 @@
     id="login-modal"
 >
 
-    <div class="login-box">
+   
+<div class="login-box">
 
-        <button
-            type="button"
-            class="close"
-            id="close-login-modal"
-        >
-            ×
-        </button>
+    <button
+        type="button"
+        class="close"
+        id="close-login-modal"
+    >
+        ×
+    </button>
 
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <div id="login-view">
 
         <h2>
             Welcome back
@@ -879,9 +938,7 @@
 
 
         <p class="muted login-description">
-
             Login to continue with your booking.
-
         </p>
 
 
@@ -930,12 +987,201 @@
             <p
                 id="login-message"
                 class="login-message"
-            >
-            </p>
+            ></p>
 
         </form>
 
+
+        <p class="account-switch">
+
+            Don't have an account?
+
+            <button
+                type="button"
+                id="show-register"
+                class="text-button"
+            >
+                Register
+            </button>
+
+        </p>
+
     </div>
+
+
+
+    <!-- =========================
+         REGISTER
+    ========================== -->
+
+    <div
+        id="register-view"
+        style="display: none;"
+    >
+
+        <h2>
+            Create your account
+        </h2>
+
+
+        <p class="muted login-description">
+            Register to start planning your adventure.
+        </p>
+
+
+        <form id="register-form">
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="register-firstname">
+                        First name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-firstname"
+                        required
+                        placeholder="First name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="register-lastname">
+                        Last name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-lastname"
+                        required
+                        placeholder="Last name"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="register-username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="register-username"
+                    required
+                    placeholder="Choose a username"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="register-email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="register-email"
+                    required
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="register-phone">
+                    Phone number
+                </label>
+
+                <input
+                    type="tel"
+                    id="register-phone"
+                    placeholder="+27 72 123 4567"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="register-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="register-password"
+                    required
+                    placeholder="Create a password"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="register-confirm-password">
+                    Confirm password
+                </label>
+
+                <input
+                    type="password"
+                    id="register-confirm-password"
+                    required
+                    placeholder="Repeat your password"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="confirm-btn"
+            >
+                Create account
+            </button>
+
+
+            <p
+                id="register-message"
+                class="login-message"
+            ></p>
+
+        </form>
+
+
+        <p class="account-switch">
+
+            Already have an account?
+
+            <button
+                type="button"
+                id="show-login"
+                class="text-button"
+            >
+                Login
+            </button>
+
+        </p>
+
+    </div>
+
+</div>
+
+
 
 </div>
 

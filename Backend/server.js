@@ -1792,6 +1792,7 @@ app.delete("/api/hotels/:id", async (req, res) => {
 });
 
 
+
 // ========================================================
 // PHASE 2 — BOOKING ORDERS
 // ========================================================
@@ -1832,7 +1833,7 @@ app.post("/api/booking-orders", async (req, res) => {
     try {
 
         // ==========================================
-        // START DATABASE TRANSACTION
+        // START TRANSACTION
         // ==========================================
 
         await client.query("BEGIN");
@@ -1858,11 +1859,9 @@ app.post("/api/booking-orders", async (req, res) => {
 
         if (customerResult.rows.length === 0) {
 
-            await client.query("ROLLBACK");
-
-            return res.status(404).json({
-                error: "Customer not found."
-            });
+            throw new Error(
+                "Customer not found."
+            );
 
         }
 
@@ -1872,7 +1871,7 @@ app.post("/api/booking-orders", async (req, res) => {
 
 
         // ==========================================
-        // CREATE EMPTY BOOKING ORDER
+        // CREATE BOOKING ORDER
         // ==========================================
 
         const orderResult = await client.query(
@@ -1910,80 +1909,254 @@ app.post("/api/booking-orders", async (req, res) => {
 
 
         // ==========================================
-        // PROCESS EACH BOOKING ITEM
+        // PROCESS EACH BOOKING
         // ==========================================
 
         for (const item of items) {
 
-            const sessionId =
-                Number(item.sessionid);
+            const activityId =
+                Number(item.activityid);
 
             const numberOfPeople =
                 Number(item.numberofpeople);
 
+            const bookingDate =
+                item.bookingdate;
 
-            // ------------------------------------------
-            // Validate item
-            // ------------------------------------------
+            const session =
+                String(item.session || "")
+                    .trim()
+                    .toLowerCase();
+
+
+            // ==========================================
+            // VALIDATE ACTIVITY
+            // ==========================================
 
             if (
-                !Number.isInteger(sessionId) ||
-                sessionId <= 0 ||
+                !Number.isInteger(activityId) ||
+                activityId <= 0
+            ) {
+
+                throw new Error(
+                    "Invalid activity."
+                );
+
+            }
+
+
+            // ==========================================
+            // VALIDATE NUMBER OF PEOPLE
+            // ==========================================
+
+            if (
                 !Number.isInteger(numberOfPeople) ||
                 numberOfPeople <= 0
             ) {
 
                 throw new Error(
-                    "Invalid booking item."
+                    "Number of people must be at least 1."
                 );
 
             }
 
 
             // ==========================================
-            // GET SESSION + ACTIVITY PRICE
+            // VALIDATE DATE
             // ==========================================
 
-            const sessionResult =
+            if (!bookingDate) {
+
+                throw new Error(
+                    "Booking date is required."
+                );
+
+            }
+
+
+            // ==========================================
+            // VALIDATE SESSION
+            // ==========================================
+
+            const sessionTimes = {
+
+                morning: {
+                    start: "10:00",
+                    end: "12:00"
+                },
+
+                midday: {
+                    start: "13:00",
+                    end: "15:00"
+                },
+
+                afternoon: {
+                    start: "16:00",
+                    end: "18:00"
+                }
+
+            };
+
+
+            if (!sessionTimes[session]) {
+
+                throw new Error(
+                    "Invalid session. Please choose morning, midday or afternoon."
+                );
+
+            }
+
+
+            const startTime =
+                sessionTimes[session].start;
+
+            const endTime =
+                sessionTimes[session].end;
+
+
+            // ==========================================
+            // GET ACTIVITY
+            // ==========================================
+
+            const activityResult =
                 await client.query(
                     `
                     SELECT
-                        s.sessionid,
-                        s.activityid,
-                        s.sessiondate,
-                        s.starttime,
-                        s.endtime,
-                        s.capacity,
-                        s.availablespaces,
-                        s.status,
-
-                        a.name AS activityname,
-                        a.price AS activityprice
-
-                    FROM activitysession s
-
-                    INNER JOIN activity a
-                        ON s.activityid = a.activityid
-
-                    WHERE s.sessionid = $1
-
-                    FOR UPDATE
+                        activityid,
+                        name,
+                        price,
+                        capacity
+                    FROM activity
+                    WHERE activityid = $1
                     `,
-                    [sessionId]
+                    [activityId]
                 );
 
 
-            if (sessionResult.rows.length === 0) {
+            if (activityResult.rows.length === 0) {
 
                 throw new Error(
-                    `Session ${sessionId} not found.`
+                    "Activity not found."
                 );
 
             }
 
 
-            const session =
-                sessionResult.rows[0];
+            const activity =
+                activityResult.rows[0];
+
+
+            // ==========================================
+            // GET OR CREATE SESSION
+            // ==========================================
+
+            let sessionResult =
+                await client.query(
+                    `
+                    SELECT
+                        sessionid,
+                        activityid,
+                        sessiondate,
+                        starttime,
+                        endtime,
+                        capacity,
+                        availablespaces,
+                        status
+
+                    FROM activitysession
+
+                    WHERE activityid = $1
+                      AND sessiondate = $2
+                      AND starttime = $3
+
+                    FOR UPDATE
+                    `,
+                    [
+                        activityId,
+                        bookingDate,
+                        startTime
+                    ]
+                );
+
+
+            let activitySession;
+
+
+            // ==========================================
+            // SESSION DOES NOT EXIST
+            // CREATE IT
+            // ==========================================
+
+            if (sessionResult.rows.length === 0) {
+
+                const capacity =
+                    Number(activity.capacity);
+
+
+                if (
+                    !Number.isInteger(capacity) ||
+                    capacity <= 0
+                ) {
+
+                    throw new Error(
+                        `Activity "${activity.name}" does not have a valid capacity.`
+                    );
+
+                }
+
+
+                const newSessionResult =
+                    await client.query(
+                        `
+                        INSERT INTO activitysession
+                        (
+                            activityid,
+                            sessiondate,
+                            starttime,
+                            endtime,
+                            capacity,
+                            availablespaces,
+                            status
+                        )
+                        VALUES
+                        (
+                            $1,
+                            $2,
+                            $3,
+                            $4,
+                            $5,
+                            $5,
+                            'Available'
+                        )
+                        RETURNING
+                            sessionid,
+                            activityid,
+                            sessiondate,
+                            starttime,
+                            endtime,
+                            capacity,
+                            availablespaces,
+                            status
+                        `,
+                        [
+                            activityId,
+                            bookingDate,
+                            startTime,
+                            endTime,
+                            capacity
+                        ]
+                    );
+
+
+                activitySession =
+                    newSessionResult.rows[0];
+
+            } else {
+
+                activitySession =
+                    sessionResult.rows[0];
+
+            }
 
 
             // ==========================================
@@ -1991,12 +2164,12 @@ app.post("/api/booking-orders", async (req, res) => {
             // ==========================================
 
             if (
-                session.status.toLowerCase() !==
+                activitySession.status.toLowerCase() !==
                 "available"
             ) {
 
                 throw new Error(
-                    `Session for ${session.activityname} is not available.`
+                    `The ${session} session for ${activity.name} is full or unavailable.`
                 );
 
             }
@@ -2008,28 +2181,30 @@ app.post("/api/booking-orders", async (req, res) => {
 
             if (
                 numberOfPeople >
-                Number(session.availablespaces)
+                Number(activitySession.availablespaces)
             ) {
 
                 throw new Error(
-                    `Not enough spaces available for ${session.activityname}.`
+                    `Not enough spaces available for ${activity.name}.`
                 );
 
             }
 
 
             // ==========================================
-            // CALCULATE BOOKING TOTAL
+            // CALCULATE TOTAL
             // ==========================================
 
             const unitPrice =
-                Number(session.activityprice);
+                Number(activity.price);
+
 
             const bookingTotal =
                 unitPrice * numberOfPeople;
 
 
-            calculatedTotal += bookingTotal;
+            calculatedTotal +=
+                bookingTotal;
 
 
             // ==========================================
@@ -2069,7 +2244,7 @@ app.post("/api/booking-orders", async (req, res) => {
                     `,
                     [
                         customerid,
-                        sessionId,
+                        activitySession.sessionid,
                         numberOfPeople,
                         bookingTotal,
                         order.orderid
@@ -2086,28 +2261,32 @@ app.post("/api/booking-orders", async (req, res) => {
             // ==========================================
 
             const newAvailableSpaces =
-                Number(session.availablespaces) -
+                Number(
+                    activitySession.availablespaces
+                ) -
                 numberOfPeople;
+
+
+            const newStatus =
+                newAvailableSpaces === 0
+                    ? "Full"
+                    : "Available";
 
 
             await client.query(
                 `
                 UPDATE activitysession
+
                 SET
                     availablespaces = $1,
+                    status = $2
 
-                    status =
-                        CASE
-                            WHEN $1 = 0
-                            THEN 'Full'
-                            ELSE status
-                        END
-
-                WHERE sessionid = $2
+                WHERE sessionid = $3
                 `,
                 [
                     newAvailableSpaces,
-                    sessionId
+                    newStatus,
+                    activitySession.sessionid
                 ]
             );
 
@@ -2122,22 +2301,25 @@ app.post("/api/booking-orders", async (req, res) => {
                     booking.bookingid,
 
                 sessionid:
-                    session.sessionid,
+                    activitySession.sessionid,
 
                 activityid:
-                    session.activityid,
+                    activityId,
 
                 activityname:
-                    session.activityname,
+                    activity.name,
 
-                sessiondate:
-                    session.sessiondate,
+                bookingdate:
+                    bookingDate,
+
+                session:
+                    session,
 
                 starttime:
-                    session.starttime,
+                    startTime,
 
                 endtime:
-                    session.endtime,
+                    endTime,
 
                 numberofpeople:
                     numberOfPeople,
@@ -2189,7 +2371,7 @@ app.post("/api/booking-orders", async (req, res) => {
 
 
         // ==========================================
-        // COMMIT TRANSACTION
+        // COMMIT
         // ==========================================
 
         await client.query("COMMIT");
@@ -2246,23 +2428,40 @@ app.post("/api/booking-orders", async (req, res) => {
 
 
         // ==========================================
-        // CLIENT-FRIENDLY ERRORS
+        // FRIENDLY ERRORS
         // ==========================================
 
-        if (
-            error.message.includes(
-                "not found"
-            ) ||
-            error.message.includes(
-                "Not enough spaces"
-            ) ||
-            error.message.includes(
-                "not available"
-            ) ||
-            error.message.includes(
-                "Invalid booking item"
-            )
-        ) {
+        const friendlyErrors = [
+
+            "Customer not found",
+
+            "Invalid activity",
+
+            "Activity not found",
+
+            "Number of people",
+
+            "Booking date is required",
+
+            "Invalid session",
+
+            "does not have a valid capacity",
+
+            "full or unavailable",
+
+            "Not enough spaces"
+
+        ];
+
+
+        const isFriendlyError =
+            friendlyErrors.some(
+                message =>
+                    error.message.includes(message)
+            );
+
+
+        if (isFriendlyError) {
 
             return res.status(400).json({
                 error: error.message
@@ -2290,6 +2489,7 @@ app.post("/api/booking-orders", async (req, res) => {
     }
 
 });
+
 
 
 // ==========================================
